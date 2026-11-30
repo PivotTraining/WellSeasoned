@@ -2729,6 +2729,118 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
     .holiday-table{margin-left:-10px;margin-right:-10px;border-radius:18px}
     .ht-lights{gap:12px}
   }
+  /* ---- Tonight's Plate: the home page's front door (2026-11-30) ----
+     A full-bleed dark stage that answers "what are we watching tonight?"
+     before anything else: this week's TV in a ticker, one spotlight title at a
+     time with both verdicts, mood tiles that re-pick the whole stage, service
+     chips, the next premiere counting down, and the Friday list. Every score
+     is the live one (a dash until it is earned) and every title comes from
+     the catalog through homeOurs(), so the energy is in the chrome, never in
+     the numbers. It replaces the old hero copy, the "What kind of night is
+     it?" buttons and the airing-now lead, which all answered the same
+     question in three smaller ways. */
+  .tp-on .hero-top,.tp-on .watch-start,.tp-on #airingNow{display:none!important}
+  .tp{position:relative;margin:-34px calc(50% - 50vw) 26px;background:#120803;color:#F6ECD7;overflow:hidden}
+  .tp-tick{overflow:hidden;white-space:nowrap;background:var(--gold-soft);color:#211505;font:700 12.5px/1 var(--mono);padding:9px 0}
+  .tp-tick-in{display:inline-block;animation:tpTick 60s linear infinite}
+  .tp-tick span{margin-right:34px}
+  .tp-tick b{background:#211505;color:var(--gold-soft);padding:3px 6px;border-radius:4px;margin-right:8px;font-weight:700}
+  .tp-tick .prem b{background:var(--paprika);color:#fff}
+  @keyframes tpTick{to{transform:translateX(-50%)}}
+  .tp-spot{position:relative;min-height:540px;display:grid;align-items:end}
+  .tp-bg{position:absolute;inset:-50px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.35) brightness(.5);transform:scale(1.12)}
+  .tp-spot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#120803 0%,rgba(18,8,3,.3) 55%,rgba(18,8,3,.55) 100%);pointer-events:none}
+  .tp-in{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:end;padding:34px 22px 36px}
+  .tp-bars{display:flex;gap:6px;margin-bottom:18px;max-width:520px}
+  .tp-bars button{flex:1;height:14px;padding:5px 0;border:0;background:none;cursor:pointer}
+  .tp-bars i{display:block;height:4px;border-radius:4px;background:rgba(246,236,215,.25);overflow:hidden}
+  .tp-bars b{display:block;height:100%;width:0;background:#F6ECD7}
+  .tp-bars .done b{width:100%}
+  .tp-bars .on b{animation:tpFill 7s linear forwards}
+  .tp-still .tp-bars .on b{animation:none;width:100%}
+  @keyframes tpFill{to{width:100%}}
+  .tp-ey{display:block;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px}
+  .tp-t{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,92px);line-height:.92;letter-spacing:-.035em;margin:0 0 12px;color:#fff;text-wrap:balance}
+  .tp-meta{font-size:15px;color:rgba(246,236,215,.76);margin-bottom:20px}
+  .tp-rings{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+  .tp-ring{display:flex;align-items:center;gap:10px}
+  .tp-ring small{font:700 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(246,236,215,.62)}
+  .tp-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .tp-b{display:inline-flex;align-items:center;gap:6px;font:800 15px/1 var(--sans,Inter,sans-serif);padding:15px 20px;border-radius:14px;border:0;cursor:pointer;background:rgba(246,236,215,.12);color:#F6ECD7;min-height:48px;text-decoration:none}
+  .tp-b:hover{background:rgba(246,236,215,.2)}
+  .tp-b.go{background:var(--gold-soft);color:#211505;box-shadow:0 10px 30px -8px rgba(244,183,51,.6)}
+  .tp-b.go:hover{background:#ffc94d}
+  .tp-b.yes{background:rgba(63,191,127,.18);color:#8FE3B6}
+  .tp-b.no{background:rgba(232,101,63,.18);color:#FFB49C}
+  .tp-b.yes.on{background:#2E8B57;color:#fff}.tp-b.no.on{background:var(--paprika);color:#fff}
+  .tp-post{justify-self:end;width:min(100%,290px);aspect-ratio:2/3;border-radius:18px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#2a1206;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(246,236,215,.14);transform:rotate(2.5deg);transition:transform .45s}
+  .tp-post:hover{transform:rotate(0) scale(1.02)}
+  .tp-post img{width:100%;height:100%;object-fit:cover;display:block}
+  .tp-swap{animation:tpIn .55s ease both}
+  @keyframes tpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .tp-sec{max-width:1180px;margin:0 auto;padding:30px 22px 8px;box-sizing:border-box}
+  .tp-h{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,54px);line-height:.96;letter-spacing:-.03em;margin:0 0 8px;color:#fff}
+  .tp-h em{font-style:normal;color:var(--gold-soft)}
+  .tp-sub{color:rgba(246,236,215,.68);font-size:14.5px;margin:0 0 18px}
+  .tp-sub a{color:var(--gold-soft)}
+  .tp-moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .tp-mood{position:relative;border:0;border-radius:18px;padding:16px;min-height:124px;text-align:left;cursor:pointer;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+  .tp-mood:hover{transform:translateY(-3px)}
+  .tp-mood b{font-family:var(--display);font-weight:800;font-size:23px;line-height:1;position:relative;z-index:1}
+  .tp-mood span{font:700 11px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
+  .tp-mood img{position:absolute;right:-12px;bottom:-22px;width:70px;height:105px;object-fit:cover;border-radius:8px;transform:rotate(12deg);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .tp-mood.on{outline:3px solid #F6ECD7;outline-offset:3px}
+  .tp-svc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+  .tp-svc button{font:700 13px/1 var(--sans,Inter,sans-serif);padding:11px 15px;border-radius:999px;border:1px solid rgba(246,236,215,.24);background:transparent;color:#F6ECD7;cursor:pointer;min-height:42px}
+  .tp-svc button.on{background:#F6ECD7;color:#120803;border-color:#F6ECD7}
+  .tp .rail-btn{background:rgba(255,255,255,.92)}
+  .tp .card{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .tp .c-name{color:var(--on-dark)}
+  .tp .c-sub{color:rgba(255,255,255,.66)}
+  .tp .cs-lab{color:rgba(255,255,255,.58)}
+  .tp .cscores .cs-season .cs-lab{color:var(--gold-soft)}
+  .tp .cscores .cs-season{border-right-color:rgba(255,255,255,.22)}
+  .tp .c-where{color:var(--gold-soft)}
+  .tp .cert-chip{color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.34)}
+  .tp .pep-chip{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);color:rgba(255,255,255,.86)}
+  .tp .qv{border-color:rgba(255,255,255,.26);color:rgba(255,255,255,.80)}
+  .tp .qv:hover{border-color:#fff;color:#fff}
+  .tp .qv.for.on{background:var(--gold);border-color:var(--gold);color:#241703}
+  .tp .qv.against.on{background:var(--paprika);border-color:var(--paprika);color:#fff}
+  .tp-spon{display:flex;justify-content:flex-end;margin-top:4px}
+  .tp-spon a{font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(246,236,215,.5);text-decoration:none;border-bottom:1px dashed rgba(246,236,215,.3);padding-bottom:3px}
+  .tp-spon a:hover{color:var(--gold-soft)}
+  .tp-cd{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#5E140C,#BE3B18 60%,#E49B0B)}
+  .tp-cd-art{min-height:280px;background-size:cover;background-position:50% 20%;border:0;padding:0;cursor:pointer}
+  .tp-cd-body{padding:28px;display:flex;flex-direction:column;justify-content:center}
+  .tp-cd .tp-ey{color:#FFE1A8}
+  .tp-clock{display:flex;gap:10px;margin:14px 0 20px;flex-wrap:wrap}
+  .tp-clock div{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px;text-align:center;min-width:72px}
+  .tp-clock b{display:block;font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:#fff}
+  .tp-clock span{font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  .tp-mail{border-radius:24px;padding:30px;margin-bottom:34px;background:var(--gold-soft);color:#211505;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+  .tp-mail h3{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:.95;letter-spacing:-.03em;margin:0 0 8px;color:#211505}
+  .tp-mail p{margin:0;font-size:15px;color:#3a2608}
+  .tp-mail form{display:flex;gap:8px;flex-wrap:wrap}
+  .tp-mail input{flex:1 1 12em;font:16px var(--sans,Inter,sans-serif);padding:14px 15px;border-radius:12px;border:2px solid #211505;background:#FDF8ED;color:#211505;min-width:0}
+  .tp-mail button{font:800 15px var(--sans,Inter,sans-serif);padding:14px 20px;border-radius:12px;border:0;background:#211505;color:var(--gold-soft);cursor:pointer}
+  @media(max-width:760px){
+    .tp-in{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 16px 28px}
+    .tp-post{grid-row:1;justify-self:start;width:132px;transform:rotate(-3deg)}
+    .tp-spot{min-height:0}
+    .tp-sec{padding:26px 16px 6px}
+    .tp-moods{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(136px,1fr);overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none}
+    .tp-cd,.tp-mail{grid-template-columns:minmax(0,1fr)}
+    .tp-cd-art{min-height:200px}
+    .tp-mail{padding:22px}
+    .tp-b{padding:13px 16px;font-size:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .tp-tick-in{animation:none}.tp-tick{overflow-x:auto}
+    .tp-bars .on b{animation:none;width:100%}
+    .tp-swap,.tp-post,.tp-mood{animation:none;transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -2814,6 +2926,9 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
   <section class="view on" data-view="home" aria-label="Home">
     <div class="wrap">
       <div class="hero">
+        <!-- Tonight's Plate: the front door (paintTonight). Hidden until it
+             paints, so a failure leaves the older hero showing. -->
+        <section id="tonightPlate" class="tp" style="display:none" aria-label="Tonight's plate"></section>
         <!-- The Balcony's current feature leads the page, rotating in with the
              carousel's real picks (paintLeadStory/leadSlides) — one banner,
              auto-advancing, instead of a separate spindle unit. -->
@@ -9749,7 +9864,7 @@ function loadAiringNow(){
   if(_airing){ paintAiringNow(); return; }
   fetch('/data/airing.json',{cache:'no-cache'})
     .then(function(r){ return r.ok?r.json():null; })
-    .then(function(j){ _airing=(j&&j.shows)||{}; paintAiringNow(); paintDropped(); })
+    .then(function(j){ _airing=(j&&j.shows)||{}; paintAiringNow(); paintDropped(); if(parseHash().view==='home') paintTonight(); })
     .catch(function(){ _airing={}; paintAiringNow(); paintDropped(); });
 }
 function airingItems(days){
@@ -11165,8 +11280,185 @@ function refreshSeasonSkin(){
   snowStart();   /* starts, stops or stays off depending on season + preference */
 }
 
+/* ============ TONIGHT'S PLATE (home front door, 2026-11-30) ============
+   One dark stage that answers "what are we watching tonight?": this week's
+   TV in a ticker, a rotating spotlight with both live verdicts, mood tiles
+   and service chips that re-pick the stage, the nearest premiere counting
+   down, and the Friday list. Pools come from the real catalog via homeOurs();
+   scores are the live ones (a dash until earned). Nothing here is sample data. */
+var TP={mood:null,svc:'Any',i:0,timer:null,clock:null,moods:[],pool:[]};
+var TP_SVCS=['Netflix','Prime','Max','Hulu','Disney+','Peacock','Paramount+','Apple TV+','Starz','BET+','Tubi'];
+function tpOk(f){ return f&&!f.noart&&homeOurs(f); }
+function tpHasSvc(f,s){
+  var w=f.where||[];
+  if(s==='Any') return true;
+  if(s==='Prime') return w.indexOf('Prime')>=0||w.indexOf('Prime Video')>=0;
+  return w.indexOf(s)>=0;
+}
+function tpReduce(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches); }
+function tpIds(list){ var seen={},out=[]; list.forEach(function(f){ if(f&&!seen[f.id]){seen[f.id]=1;out.push(f);} }); return out; }
+function tpBuildMoods(){
+  var all=FILMS.filter(tpOk), m=[];
+  var ph=holidayPhase();
+  if(ph){
+    var hl=(ph==='harvest'?HOLIDAY_GATHERING:HOLIDAY_YULE).map(find).filter(tpOk);
+    if(hl.length) m.push({k:'holiday',label:ph==='harvest'?'The Gathering':'Christmas',bg:'linear-gradient(140deg,#2E6B3F,#0F2E1A)',list:hl});
+  }
+  var nw=tpIds((_airing?airingItems(7):[]).map(function(x){return x.f;}).filter(tpOk));
+  if(nw.length) m.push({k:'new',label:'New this week',bg:'linear-gradient(140deg,#BE3B18,#5E140C)',list:nw});
+  var g=function(f){ return effGenre(f)||''; };
+  var pick=function(fn){ return seededShuffle(all.filter(fn)); };
+  m.push({k:'laugh',label:'Make me laugh',bg:'linear-gradient(140deg,#E49B0B,#7A5206)',list:pick(function(f){ var x=g(f); return x==='Comedy'||x==='Family Comedy'||x==='Romantic Comedy'||(f.tags&&f.tags.indexOf('Stand-Up')>=0); })});
+  m.push({k:'drama',label:'Something heavy',bg:'linear-gradient(140deg,#4A2A6B,#1A0E28)',list:pick(function(f){ var x=g(f); return x==='Drama'||x==='Crime'||x==='Thriller'; })});
+  m.push({k:'docs',label:'True stories',bg:'linear-gradient(140deg,#1F5C73,#0B2430)',list:pick(isDoc)});
+  m.push({k:'family',label:'With the kids',bg:'linear-gradient(140deg,#C2457A,#4E1430)',list:pick(isKidFriendly)});
+  return m.filter(function(x){ return x.list.length; });
+}
+function tpMood(){ for(var i=0;i<TP.moods.length;i++) if(TP.moods[i].k===TP.mood) return TP.moods[i]; return TP.moods[0]; }
+function tpBg(u){ return u?'background-image:url(\''+String(u).replace(/'/g,'%27')+'\')':''; }
+function paintTonight(){
+  var el=byId('tonightPlate'); if(!el) return;
+  try{
+    TP.moods=tpBuildMoods();
+    if(!TP.moods.length){ el.style.display='none'; return; }
+    var ok=false; TP.moods.forEach(function(x){ if(x.k===TP.mood) ok=true; });
+    if(!ok){ TP.mood=TP.moods[0].k; TP.svc='Any'; TP.i=0; }
+    var items=_airing?airingItems(7):[];
+    var tick='';
+    if(items.length){
+      var row=items.map(function(it){
+        var e=it.e, lab=(e.premiere?'Premieres ':'')+it.label;
+        return '<span'+(e.premiere?' class="prem"':'')+'><b>'+esc(lab)+'</b>'+esc(it.f.title)+' · S'+e.season+' E'+e.episode+'</span>';
+      }).join('');
+      tick='<div class="tp-tick" aria-label="New episodes this week"><div class="tp-tick-in">'+row+'<span aria-hidden="true"></span>'+row+'</div></div>';
+    }
+    var n=FILMS.filter(homeOurs).length;
+    el.innerHTML=tick+
+      '<div id="tpSpot" class="tp-spot"></div>'+
+      '<div class="tp-sec">'+
+        '<h1 class="tp-h">What are we watching <em>tonight?</em></h1>'+
+        '<p class="tp-sub">Pick a mood and the whole plate changes. '+fmt(n)+' films and shows, scored by critics and by you. '+
+          '<a href="https://www.instagram.com/wellseasonedreviews/" target="_blank" rel="noopener">@wellseasonedreviews</a></p>'+
+        '<div id="tpMoods" class="tp-moods" role="tablist" aria-label="Moods"></div>'+
+        '<div id="tpSvc" class="tp-svc" aria-label="Streaming services"></div>'+
+        '<div class="rail-wrap"><button class="rail-btn prev" aria-label="Scroll back" onclick="railBy(this,-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div id="tpRail" class="rail rail-lg"></div><button class="rail-btn next" aria-label="Scroll forward" onclick="railBy(this,1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
+        '<div class="tp-spon"><a href="javascript:void 0" onclick="openServe();return false">Can’t decide? Pick something for me</a></div>'+
+      '</div>'+
+      '<div id="tpCount" class="tp-sec"></div>'+
+      '<div class="tp-sec"><div class="tp-mail"><div><h3>Tonight’s pick, in your inbox.</h3>'+
+        '<p>Get on the list for the Friday email: the weekend’s best plate, one note a week. It’s launching soon, and the list hears first.</p></div>'+
+        '<form onsubmit="tpSignup(event)"><input id="tpEmail" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><button type="submit">Save my seat</button></form></div></div>';
+    el.style.display='';
+    var hero=el.parentNode; if(hero&&hero.classList) hero.classList.add('tp-on');
+    tpPaintPlate();
+    tpPaintCountdown(items);
+  }catch(err){ el.style.display='none'; var h=el.parentNode; if(h&&h.classList) h.classList.remove('tp-on'); }
+}
+function tpPaintPlate(){
+  var md=tpMood();
+  var svcs=TP_SVCS.filter(function(s){ return md.list.some(function(f){ return tpHasSvc(f,s); }); });
+  if(TP.svc!=='Any'&&svcs.indexOf(TP.svc)<0) TP.svc='Any';
+  TP.pool=md.list.filter(function(f){ return tpHasSvc(f,TP.svc); });
+  byId('tpMoods').innerHTML=TP.moods.map(function(x){
+    var p=null; for(var i=0;i<x.list.length&&!p;i++) p=servePoster(x.list[i]);
+    return '<button class="tp-mood'+(x.k===md.k?' on':'')+'" role="tab" aria-selected="'+(x.k===md.k)+'" style="background:'+x.bg+'" onclick="tpSetMood(\''+x.k+'\')">'+
+      '<b>'+esc(x.label)+'</b><span>'+x.list.length+' titles</span>'+(p?'<img src="'+esc(p)+'" alt="" loading="lazy">':'')+'</button>';
+  }).join('');
+  byId('tpSvc').innerHTML=['Any'].concat(svcs).map(function(s){
+    return '<button class="'+(s===TP.svc?'on':'')+'" onclick="tpSetSvc(\''+esc(s)+'\')">'+(s==='Any'?'Anywhere':esc(s))+'</button>';
+  }).join('');
+  byId('tpRail').innerHTML=TP.pool.length?TP.pool.slice(0,18).map(cardHTML).join(''):
+    '<p class="tp-sub">Nothing in this mood on '+esc(TP.svc)+' yet.</p>';
+  tpPaintSpot();
+}
+function tpSpotList(){ return TP.pool.filter(function(f){ return servePoster(f); }).slice(0,5); }
+function tpPaintSpot(){
+  var el=byId('tpSpot'); if(!el) return;
+  clearTimeout(TP.timer);
+  var list=tpSpotList();
+  if(!list.length){ el.style.display='none'; return; }
+  el.style.display='';
+  TP.i=((TP.i%list.length)+list.length)%list.length;
+  var f=list[TP.i], md=tpMood(), still=tpReduce();
+  var p=servePoster(f), bd=f.backdrop||p;
+  var ts=f.votes?tableScore(f):null;
+  var w=(f.where||[])[0];
+  var v=app.votes[f.id];
+  var bars=list.length>1?'<div class="tp-bars">'+list.map(function(x,i){
+    return '<button aria-label="Show '+esc(x.title)+'" onclick="tpGo('+i+')" class="'+(i<TP.i?'done':(i===TP.i?'on':''))+'"><i><b></b></i></button>';
+  }).join('')+'</div>':'';
+  var meta=[f.year,effGenre(f),f.type==='tv'?'Series':null,w?(w==='Rent'?'Rent or buy':w):null].filter(Boolean).map(function(x){ return esc(String(x)); }).join(' · ');
+  el.className='tp-spot'+(still?' tp-still':'');
+  el.innerHTML='<div class="tp-bg" style="'+tpBg(bd)+'"></div>'+
+    '<div class="tp-in tp-swap">'+
+      '<div>'+bars+
+        '<span class="tp-ey">Tonight’s plate · '+esc(md.label)+(TP.svc!=='Any'?' · '+esc(TP.svc):'')+'</span>'+
+        '<h2 class="tp-t">'+esc(f.title)+'</h2>'+
+        '<div class="tp-meta">'+meta+'</div>'+
+        '<div class="tp-rings">'+
+          '<div class="tp-ring">'+auraRing(f.k,tier(f.k),64,true)+'<small>The Kitchen<br>critics</small></div>'+
+          '<div class="tp-ring">'+auraRing(ts,tier(ts),64,true)+'<small>The Table<br>'+(ts==null?'be the first':'viewers')+'</small></div>'+
+        '</div>'+
+        '<div class="tp-acts">'+
+          (w?'<a class="tp-b go" href="'+esc(watchUrl(w,f.title))+'" target="_blank" rel="noopener" onclick="track(\'watch_click\',{film:\''+esc(f.id)+'\',svc:\''+esc(w)+'\',src:\'tonight\'})">'+(w==='Rent'?'Find where to rent':'Watch on '+esc(w))+' ↗</a>':'')+
+          '<button class="tp-b yes'+(v==='for'?' on':'')+'" onclick="tpVote(event,\''+esc(f.id)+'\',\'for\')">It’s Seasoned</button>'+
+          '<button class="tp-b no'+(v==='against'?' on':'')+'" onclick="tpVote(event,\''+esc(f.id)+'\',\'against\')">Send It Back</button>'+
+          '<button class="tp-b" onclick="go(\'film\',\''+esc(f.id)+'\')">Details</button>'+
+        '</div>'+
+      '</div>'+
+      '<button class="tp-post" onclick="go(\'film\',\''+esc(f.id)+'\')" aria-label="Open '+esc(f.title)+'"><img src="'+esc(p)+'" alt="'+esc(f.title)+' poster"></button>'+
+    '</div>';
+  animateAura(el);
+  if(!still&&list.length>1) TP.timer=setTimeout(tpNext,7000);
+}
+function tpNext(){
+  var onHome=parseHash().view==='home';
+  if(!onHome||document.hidden){ TP.timer=setTimeout(tpNext,4000); return; }
+  TP.i++; tpPaintSpot();
+}
+function tpGo(i){ TP.i=i; tpPaintSpot(); }
+function tpSetMood(k){ TP.mood=k; TP.svc='Any'; TP.i=0; tpPaintPlate(); track('tonight_mood',{mood:k}); }
+function tpSetSvc(s){ TP.svc=s; TP.i=0; tpPaintPlate(); track('tonight_service',{svc:s}); }
+function tpVote(ev,id,side){
+  ev.preventDefault();
+  if(app.votes[id]===side){ toast('You already picked '+(side==='for'?'seasoned':'sent back')+'.'); return; }
+  applyVote(id,side); track('vote',{film:id,side:side,src:'tonight'});
+  if(side==='for'){ sprinkle(ev.target); sfx('for'); toast('Seasoned. Your vote counted.'); }
+  else { sfx('against'); toast('Sent it back. Your vote counted.'); }
+  tpPaintSpot();
+}
+function tpSignup(ev){
+  ev.preventDefault();
+  var i=byId('tpEmail'), e=i?i.value.trim():'';
+  submitSignup(e,'tonights_pick',function(ok){ if(ok&&i) i.value=''; });
+}
+function tpPaintCountdown(items){
+  var el=byId('tpCount'); if(!el) return;
+  clearInterval(TP.clock);
+  var it=null;
+  ((_airing?airingItems(30):[])).forEach(function(x){ if(!it&&x.e.premiere&&tpOk(x.f)) it=x; });
+  if(!it){ el.innerHTML=''; el.style.display='none'; return; }
+  var f=it.f, e=it.e, bd=f.backdrop||servePoster(f);
+  var target=new Date(e.air_date+'T00:00:00').getTime();
+  el.style.display='';
+  el.innerHTML='<div class="tp-cd"><button class="tp-cd-art" style="'+tpBg(bd)+'" onclick="go(\'film\',\''+esc(f.id)+'\')" aria-label="Open '+esc(f.title)+'"></button>'+
+    '<div class="tp-cd-body"><span class="tp-ey">Next premiere · '+esc(it.label)+(f.where&&f.where[0]?' · '+esc(f.where[0]):'')+'</span>'+
+    '<h2 class="tp-h">'+esc(f.title)+'</h2>'+
+    '<div id="tpClock" class="tp-clock" aria-label="Time until premiere day"></div>'+
+    '<div class="tp-acts"><button class="tp-b go" onclick="go(\'film\',\''+esc(f.id)+'\')">See the show</button></div></div></div>';
+  var tickFn=function(){
+    var c=byId('tpClock'); if(!c){ clearInterval(TP.clock); return; }
+    var ms=Math.max(0,target-Date.now());
+    if(!ms){ c.innerHTML='<div><b>Today</b><span>premiere day</span></div>'; clearInterval(TP.clock); return; }
+    var d=Math.floor(ms/86400000), h=Math.floor(ms/3600000)%24, m=Math.floor(ms/60000)%60, s=Math.floor(ms/1000)%60;
+    var pad=function(x){ return (x<10?'0':'')+x; };
+    c.innerHTML=[[d,'days'],[pad(h),'hours'],[pad(m),'min'],[pad(s),'sec']].map(function(x){ return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('');
+  };
+  tickFn(); TP.clock=setInterval(tickFn,1000);
+}
 function renderHome(){
   paintCatalogCount();
+  paintTonight();
   paintLeadStory();
   paintFreshNow();
   paintJayz8();
