@@ -2747,7 +2747,7 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
   .tp-tick b{background:#211505;color:var(--gold-soft);padding:3px 6px;border-radius:4px;margin-right:8px;font-weight:700}
   .tp-tick .prem b{background:var(--paprika);color:#fff}
   @keyframes tpTick{to{transform:translateX(-50%)}}
-  .tp-spot{position:relative;min-height:540px;display:grid;align-items:end}
+  .tp-spot{position:relative;min-height:540px;display:grid;align-items:end;overflow:hidden;isolation:isolate}
   .tp-bg{position:absolute;inset:-50px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.35) brightness(.5);transform:scale(1.12)}
   .tp-spot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#120803 0%,rgba(18,8,3,.3) 55%,rgba(18,8,3,.55) 100%);pointer-events:none}
   .tp-in{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;align-items:end;padding:34px 22px 36px}
