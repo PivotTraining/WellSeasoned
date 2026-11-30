@@ -17097,16 +17097,13 @@ armVerdictDrop();
     el.querySelector('.pwa-x').addEventListener('click',function(){ ls('ws_pwa_dismissed','1'); close(); });
   }
   function close(){ if(el){ el.classList.remove('show'); var e=el; el=null; setTimeout(function(){ if(e&&e.parentNode) e.parentNode.removeChild(e); },300); } }
-  window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault(); deferred=e;
-    setTimeout(function(){ build('prompt'); },3500);
-  });
+  /* The "Get the Well Seasoned app" popup is switched off (Nov 30 2026, owner's
+     call). The browser keeps its own install option; build() stays here unused
+     in case the nudge comes back. */
   window.addEventListener('appinstalled',function(){
     try{ if(typeof track==='function') track('pwa_installed',{}); }catch(e){}
     ls('ws_pwa_dismissed','1'); close();
   });
-  // iOS has no beforeinstallprompt — offer add-to-home-screen guidance instead
-  if(isIOS()&&!standalone()){ setTimeout(function(){ build('ios'); },4500); }
 })();
 </script>
 <!-- Vercel Web Analytics (cookieless, privacy-friendly). Enable Web Analytics in
