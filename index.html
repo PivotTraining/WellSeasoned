@@ -12,7 +12,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Well Seasoned — Two verdicts on every film</title>
 <meta name="description" content="Rated by the culture. The Kitchen is verified critics of the culture. The Table is the community that bought the ticket. Two honest scores on every film.">
-<meta name="theme-color" content="#E49B0B">
+<meta name="theme-color" content="#120803">
 <!-- Open Graph / social share -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itswellseasoned.com">
@@ -2842,6 +2842,67 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
     .tp-swap,.tp-post,.tp-mood{animation:none;transition:none}
   }
 
+
+  /* ============ CINEMA THEME (Nov 30 2026, owner's call: "redo all pages") ============
+     The Tonight's Plate stage set a dark cinema look on the home page; this carries
+     that look across every view. Almost every surface in the app is drawn from the
+     :root tokens, so the theme is a token swap plus a short list of rules that
+     assumed a light page (ink used as a fill, cream glass, white pills). To roll
+     back, delete this block and restore the theme-color meta. */
+  :root{
+    --paper:#120803; --panel:#1D0F07; --inset:#2A170C; --deep:#352011;
+    --line:rgba(246,236,215,.13); --line-strong:rgba(246,236,215,.26);
+    --ink:#F6ECD7; --ink-2:rgba(246,236,215,.74); --ink-3:rgba(246,236,215,.54);
+    --gold-ink:#F4B733; --gold-deep:#F4B733;
+    --paprika-ink:#FF8B66; --herb-ink:#6FD49E; --bland:#A89E8F;
+    --sumac:#7A1D10; --jewel:#2A1206; --jewel-2:#3A1E0A;
+    --on-dark:#F6ECD7;
+    --shadow-1:0 1px 4px rgba(0,0,0,.35),0 3px 10px -6px rgba(0,0,0,.5);
+    --shadow-2:0 12px 28px -14px rgba(0,0,0,.7),0 2px 6px -3px rgba(0,0,0,.45);
+    --shadow-3:0 24px 52px -22px rgba(0,0,0,.85),0 6px 16px -8px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+  body{background-color:var(--paper);background-image:radial-gradient(120% 60% at 50% -10%,rgba(228,155,11,.13) 0,rgba(228,155,11,0) 55%),linear-gradient(180deg,#1A0C05 0,var(--paper) 520px);color:var(--ink)}
+  ::selection{background:var(--gold-soft);color:#120803}
+  :focus-visible{outline-color:var(--gold-soft)}
+  /* chrome: header, tab bar, footer, menus */
+  .topnav{background:rgba(18,8,3,.86);border-bottom:1px solid rgba(246,236,215,.10);box-shadow:0 10px 30px -20px rgba(0,0,0,.9)}
+  .topnav nav a.active,.nav-more-btn.active{color:#fff;border-color:var(--gold-soft)}
+  .nav-more-panel a.active{background:rgba(244,183,51,.12)}
+  .tabbar{background:rgba(18,8,3,.95);border-top:1px solid rgba(246,236,215,.12)}
+  footer{border-top-color:rgba(246,236,215,.10)}
+  /* ink was used as a solid fill under light text; on the dark page those
+     become cream pills with dark text, the same as the stage's service chips */
+  .skip,.btn-ink,.shop-size-btn.on,.scope button.on,.cur-seg button.on,.chip.on,
+  .legend-toggle,.toast,.legal-nav a.on,.debate-vs{color:#120803}
+  .btn-ink:hover{background:#fff}
+  .btn-gold,.tp-b.go{box-shadow:0 10px 30px -10px rgba(244,183,51,.55)}
+  .btn-ghost{border-color:rgba(246,236,215,.28)}
+  .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .hero-backdrop,[style*="background-color:var(--ink)"]{background-color:#2A1206}
+  /* cream glass and white pills that sat on a light page */
+  .debate-box,.teach,.shelf.shelf-band,.panel{background:linear-gradient(180deg,#24130A,var(--panel));border-color:rgba(246,236,215,.12);box-shadow:var(--shadow-2)}
+  .rail-btn,.after-dark .rail-btn,.holiday-table .rail-btn,.tp .rail-btn{background:rgba(29,15,7,.92);border-color:rgba(246,236,215,.22);color:var(--ink)}
+  .pmark{background:rgba(18,8,3,.88)}
+  .kh-pill{background:rgba(18,8,3,.86);color:var(--gold-soft)}
+  .premiere-hook .ph-form input{background:var(--inset);color:var(--ink);border-color:var(--line-strong)}
+  input,textarea,select{color-scheme:dark}
+  /* greens and reds tuned for a light page */
+  .excite-btn.go{color:#6FD49E}
+  .freedom-ey,.freedom-wl-cr{color:#5FD38A}
+  .ic-role.r-writer{color:#6FD49E}
+  .gp-up{color:#9CC596}
+  /* big type matches the stage: page titles in white, display face */
+  .browse-head h1,.film-info h1,.critic-head h1,.you-hero h1,.collection .col-head h2,.shelf-head h2{color:#fff}
+  .eyebrow{color:var(--gold-soft)}
+  .fn-k,.watch-start .ws-k{color:#FF9B6A}
+  .excite-btn.meh{color:#FF9B7A}
+  .vibe-badge.mt-cool{color:#B9C77A}
+  .cur-flag.on,.ic-danger{color:#FF7A5C}
+  .fn-see{font:800 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border-radius:999px;border:1px solid rgba(246,236,215,.26);background:transparent;color:var(--gold-soft);cursor:pointer}
+  .fn-see:hover{border-color:var(--gold-soft)}
+  .fn-head h2{color:#fff}
+  @media print{ .advertise-print{color:#111;background:#fff} }
 </style>
 </head>
 <body>

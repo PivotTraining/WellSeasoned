@@ -27,21 +27,21 @@ const FONTS =
   '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
   '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">';
 
-/* The same tokens as the app's :root, trimmed to what these pages use. */
+/* The same tokens as the app's :root (cinema theme, Nov 30 2026), trimmed to what these pages use. */
 export const CSS =
-  ':root{--paper:#EFE2C6;--panel:#FDF8ED;--inset:#E6D6B8;--line:rgba(40,26,10,.18);' +
-  '--line-strong:rgba(40,26,10,.30);--ink:#211505;--ink-2:rgba(33,21,5,.66);--ink-3:rgba(33,21,5,.46);' +
-  '--gold:#E49B0B;--gold-ink:#7A5206;--gold-soft:#F4B733;--paprika:#BE3B18;--herb:#2E8B57;--herb-ink:#1C6B41;' +
-  '--jewel:#2A1206;--on-dark:#F6ECD7;--r:12px;--r-lg:18px;' +
+  ':root{--paper:#120803;--panel:#1D0F07;--inset:#2A170C;--line:rgba(246,236,215,.13);' +
+  '--line-strong:rgba(246,236,215,.26);--ink:#F6ECD7;--ink-2:rgba(246,236,215,.74);--ink-3:rgba(246,236,215,.54);' +
+  '--gold:#E49B0B;--gold-ink:#F4B733;--gold-soft:#F4B733;--paprika:#FF8B66;--herb:#2E8B57;--herb-ink:#6FD49E;' +
+  '--jewel:#2A1206;--on-dark:#F6ECD7;--r:12px;--r-lg:18px;color-scheme:dark;' +
   '--sans:"Inter",system-ui,-apple-system,sans-serif;--display:"Bricolage Grotesque","Inter",sans-serif;' +
   '--serif:"Instrument Serif",Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}' +
   '*{box-sizing:border-box}' +
-  'body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);' +
+  'body{margin:0;background:var(--paper) radial-gradient(120% 50% at 50% -10%,rgba(228,155,11,.13),rgba(228,155,11,0) 55%) no-repeat;color:var(--ink);font-family:var(--sans);' +
   'font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}' +
   'a{color:var(--gold-ink)}' +
   '.wrap{max-width:860px;margin:0 auto;padding:0 20px}' +
   /* header */
-  'header.site{border-bottom:1px solid var(--line);background:var(--panel)}' +
+  'header.site{border-bottom:1px solid var(--line);background:rgba(18,8,3,.92)}' +
   'header.site .row{display:flex;align-items:center;gap:12px;padding:13px 0}' +
   'header.site a.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}' +
   'header.site img.mark{width:40px;height:40px;display:block}' +
@@ -52,7 +52,7 @@ export const CSS =
   /* breadcrumbs + headings */
   'nav.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink-3);margin:20px 0 14px}' +
   'nav.crumbs a{color:var(--ink-2);text-decoration:none}nav.crumbs a:hover{color:var(--gold-ink)}' +
-  'h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.05;letter-spacing:-.6px;margin:0 0 10px}' +
+  'h1{color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.05;letter-spacing:-.6px;margin:0 0 10px}' +
   '.lede{font-size:16.5px;line-height:1.58;color:var(--ink-2);margin:0 0 14px;max-width:62ch}' +
   '.caveat{font-size:13.5px;line-height:1.5;color:var(--ink-2);border-left:3px solid var(--gold);padding-left:12px;margin:0 0 16px}' +
   '.count{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}' +
@@ -76,7 +76,7 @@ export const CSS =
   'li.empty{padding:18px 0;color:var(--ink-2);line-height:1.55;border-top:1px solid var(--line)}' +
   /* film page */
   '.filmtop{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}' +
-  '.filmtop img.poster{width:210px;max-width:44vw;border-radius:var(--r-lg);display:block;box-shadow:0 14px 34px -16px rgba(40,22,6,.55)}' +
+  '.filmtop img.poster{width:210px;max-width:44vw;border-radius:var(--r-lg);display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}' +
   '.filmtop .info{flex:1 1 300px;min-width:0}' +
   '.meta{color:var(--ink-2);font-size:14px;margin:0 0 12px}' +
   '.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}' +
@@ -84,12 +84,12 @@ export const CSS =
   'p.syn{font-size:16px;line-height:1.6;margin:16px 0 0}' +
   '.cta{display:inline-block;margin-top:22px;background:linear-gradient(160deg,var(--gold-soft),var(--gold));' +
   'color:#2A1B05;font-weight:800;padding:13px 26px;border-radius:999px;text-decoration:none;font-size:15px;' +
-  'box-shadow:0 8px 20px -10px rgba(120,80,6,.7)}' +
+  'box-shadow:0 10px 30px -10px rgba(244,183,51,.55)}' +
   'section.more{margin-top:38px}' +
   'section.more h2{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.3px;margin:0 0 4px}' +
   'section.more .sub{font-size:13.5px;color:var(--ink-3);margin:0 0 8px}' +
   /* footer */
-  'footer.site{margin-top:52px;border-top:1px solid var(--line);background:var(--panel);padding:24px 0 34px}' +
+  'footer.site{margin-top:52px;border-top:1px solid var(--line);background:#0C0502;padding:24px 0 34px}' +
   'footer.site .ftag{font-family:var(--display);font-weight:700;font-size:14px;display:block;margin-bottom:10px}' +
   'footer.site .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:14px}' +
   'footer.site .links a{color:var(--ink-2);text-decoration:none}footer.site .links a:hover{color:var(--gold-ink)}' +
@@ -155,7 +155,7 @@ export function shell(o){
     '<meta name="description" content="' + esc(o.desc) + '">' +
     '<link rel="canonical" href="' + esc(o.url) + '">' +
     '<link rel="icon" href="' + SITE + '/brand/ws-favicon.svg">' +
-    '<meta name="theme-color" content="#EFE2C6">' +
+    '<meta name="theme-color" content="#120803">' +
     '<meta property="og:type" content="' + (o.ogType || 'website') + '">' +
     '<meta property="og:site_name" content="Well Seasoned">' +
     '<meta property="og:url" content="' + esc(o.url) + '">' +
