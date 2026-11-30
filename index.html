@@ -2740,8 +2740,8 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
      it?" buttons and the airing-now lead, which all answered the same
      question in three smaller ways. */
   .tp-on .hero-top,.tp-on .watch-start,.tp-on #airingNow{display:none!important}
-  .tp{position:relative;margin:-34px calc(50% - 50vw) 26px;background:#120803;color:#F6ECD7;overflow:hidden}
-  .tp-tick{overflow:hidden;white-space:nowrap;background:var(--gold-soft);color:#211505;font:700 12.5px/1 var(--mono);padding:9px 0}
+  .tp{position:relative;margin:-34px calc(50% - 50vw + var(--tp-sb,0px) / 2) 26px;background:#120803;color:#F6ECD7;overflow:hidden}
+  .tp-tick{overflow:hidden;white-space:nowrap;background:var(--gold-soft);color:#211505;font:700 12.5px/1 var(--mono);padding:16px 0 9px}
   .tp-tick-in{display:inline-block;animation:tpTick 60s linear infinite}
   .tp-tick span{margin-right:34px}
   .tp-tick b{background:#211505;color:var(--gold-soft);padding:3px 6px;border-radius:4px;margin-right:8px;font-weight:700}
@@ -2833,7 +2833,8 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
     .tp-cd,.tp-mail{grid-template-columns:minmax(0,1fr)}
     .tp-cd-art{min-height:200px}
     .tp-mail{padding:22px}
-    .tp-b{padding:13px 16px;font-size:14px}
+    .tp-b{padding:13px 12px;font-size:14px;justify-content:center}
+    .tp-acts{display:grid;grid-template-columns:1fr 1fr}
   }
   @media(prefers-reduced-motion:reduce){
     .tp-tick-in{animation:none}.tp-tick{overflow-x:auto}
@@ -11341,7 +11342,7 @@ function paintTonight(){
           '<a href="https://www.instagram.com/wellseasonedreviews/" target="_blank" rel="noopener">@wellseasonedreviews</a></p>'+
         '<div id="tpMoods" class="tp-moods" role="tablist" aria-label="Moods"></div>'+
         '<div id="tpSvc" class="tp-svc" aria-label="Streaming services"></div>'+
-        '<div class="rail-wrap"><button class="rail-btn prev" aria-label="Scroll back" onclick="railBy(this,-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div id="tpRail" class="rail rail-lg"></div><button class="rail-btn next" aria-label="Scroll forward" onclick="railBy(this,1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
+        '<div class="rail-wrap"><button class="rail-btn prev" aria-label="Scroll back" onclick="railBy(this,-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div id="tpRail" class="rail"></div><button class="rail-btn next" aria-label="Scroll forward" onclick="railBy(this,1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
         '<div class="tp-spon"><a href="javascript:void 0" onclick="openServe();return false">Can’t decide? Pick something for me</a></div>'+
       '</div>'+
       '<div id="tpCount" class="tp-sec"></div>'+
@@ -11349,11 +11350,16 @@ function paintTonight(){
         '<p>Get on the list for the Friday email: the weekend’s best plate, one note a week. It’s launching soon, and the list hears first.</p></div>'+
         '<form onsubmit="tpSignup(event)"><input id="tpEmail" type="email" placeholder="you@email.com" autocomplete="email" aria-label="Email address" required><button type="submit">Save my seat</button></form></div></div>';
     el.style.display='';
+    tpScrollbar();
     var hero=el.parentNode; if(hero&&hero.classList) hero.classList.add('tp-on');
     tpPaintPlate();
     tpPaintCountdown(items);
   }catch(err){ el.style.display='none'; var h=el.parentNode; if(h&&h.classList) h.classList.remove('tp-on'); }
 }
+/* 100vw counts a desktop scrollbar, which would push the full-bleed stage
+   past the left edge; hand CSS the scrollbar width so it can take it back. */
+function tpScrollbar(){ try{ document.documentElement.style.setProperty('--tp-sb',(window.innerWidth-document.documentElement.clientWidth)+'px'); }catch(e){} }
+window.addEventListener('resize',tpScrollbar);
 function tpPaintPlate(){
   var md=tpMood();
   var svcs=TP_SVCS.filter(function(s){ return md.list.some(function(f){ return tpHasSvc(f,s); }); });
