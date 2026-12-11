@@ -1,10 +1,9 @@
 # Coming Soon watch
 
-_Generated 2026-12-04 by scripts/soon-watch.cjs. Report only — nothing here is applied automatically._
+_Generated 2026-12-11 by scripts/soon-watch.cjs. Report only — nothing here is applied automatically._
 
-## Release dates that moved (17)
+## Release dates that moved (16)
 
-- `cs-1744003` **The Secret Lives of Baba Segi's Wives** — we say 2026-12-04, TMDB says 2026-12-11 (+7 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1753884` **The Four: No One Fights Alone** — we say 2026-12-11, TMDB says 2026-12-04 (-7 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1405200` **Ben'Imana** — we say 2027-02-03, TMDB says 2026-10-18 (-108 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1630464` **Clarissa** — we say 2026-12-11, TMDB says 2026-10-04 (-68 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
@@ -22,9 +21,11 @@ _Generated 2026-12-04 by scripts/soon-watch.cjs. Report only — nothing here is
 - `cs-216527` **Avatar 4** — we say 2029-12-19, TMDB says 2029-12-21 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-393209` **Avatar 5** — we say 2031-12-17, TMDB says 2031-12-19 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 
-## Trailers now available (1)
+## Trailers now available (3)
 
 - `cs-1559982` **Give Me Some Sugah** — candidate `tLdpJLVaVRQ` ("Official Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
+- `cs-1397972` **Panic Carefully** — candidate `sjLK-uc_axg` ("Official Teaser Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
+- `cs-911916` **Spider-Man: Beyond the Spider-Verse** — candidate `pDFKv81BxFU` ("Official Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
 
 ## Could not resolve (1)
 
