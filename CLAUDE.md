@@ -5262,3 +5262,118 @@ the first browser test — a fixture bug, not a code bug. Extract with a plain
   already showing, which means the banner currently links to a piece that is
   not live. Running `backend/seed_word_articles.sql` once publishes all of them
   and applies this GQ patch in the same pass.
+
+## Mid-December refresh + The Trailer Drop (2026-12-13)
+Owner: "refresh, update any trailers, make those prominent on the page, any new
+films, anything that's new, that's bubbling." Audited every date-gated surface
+against today's date first, then acted.
+
+### What was actually stale (and what wasn't)
+- **Marquee was carrying a dead slide.** `church-wives-2026`'s `until` passed
+  Dec 1, so it had been rendering for twelve days past its own retirement date,
+  and `the-greatest-2026` expired Dec 15. Retired both plus
+  `a-proud-family-wizmas-2026` (29 days spent) to hold the documented 8 cap
+  while adding three, all still in the catalog as always.
+- **The Plate was down to 3 live entries** under a header that says "Four
+  things worth knowing this week," and two of those expired within a week.
+  Added four dated entries (Collect & Praise, Trinity, Frisco King, The Trust).
+- **The home event spotlight was dark.** `EVENTS` had 2 of 4 elapsed and the
+  next real one was PAFF on Feb 15, outside the 60-day window, so
+  `paintEventSpotlight` was hiding the section entirely. Pruned the two dead
+  entries and added **Denton Black Film Festival** (Jan 27–31 2027, virtual
+  Jan 31–Feb 7, 13th year, theme "Together We Make"), verified on dentonbff.com
+  itself rather than a listing site, per the standing convention. Spotlight is
+  live again at "In 45 days."
+- **The bracket was NOT stale**, despite looking it — `BRACKET_POOL` has been
+  self-dealing since the authored list ran out, and today it is correctly on
+  "Funniest of All Time," dealt Dec 10. Checked before touching anything.
+- **Holiday skin** is in its yule phase and correct through Dec 26; the JAŸ-Z
+  Weekly Watch retired itself on schedule. Neither needed an edit.
+
+### New titles (1,332 → 1,335)
+- **Collect & Praise** (`collect-and-praise-2026`, Netflix, Dec 1, 6 eps) —
+  Druski created it, stars as Pastor Johnson and self-funded it through 4LIFERS;
+  Mike Epps as Deacon Brown, co-written with David Janoff and Roy Wood Jr.,
+  Janoff directs, Kirk Franklin soundtrack. Unambiguously ours. TMDB carries no
+  creator, so the creator/writer/director credits came from trade reporting and
+  live in the synopsis rather than being passed off as TMDB data.
+- **Trinity** (`trinity-2026`, Netflix, Dec 1, 7 eps) — Gugu Mbatha-Raw billed
+  first as Commander Katherine Decker. **Closer bar, flagged in an inline
+  comment**: Jed Mercurio created it and Richard Madden co-leads, same class as
+  lioness / paradise / neagley / ride-or-die. Added as `'ours'` on the catalog
+  norm, not a fresh call — say the word if it should be `scope:'all'`.
+- **The Trust** (`the-trust-2026`, Dec 26) — Idris Elba with King Charles III on
+  fifty years of The King's Trust, the charity that backed him early. Added to
+  COMING_SOON (`cs-1843733`) so it is correctly gated: coming badge + no verdict
+  vote. No trailer wired — none exists on an official channel yet.
+
+### Trailers
+Every id below was oEmbed-verified as the studio's **own** channel and confirmed
+`playableInEmbed:true` before wiring. Four new pins: `give-me-some-sugah-2026`
+→ `tLdpJLVaVRQ` (Netflix), `a-proud-family-wizmas-2026` → `8NRj-jl7n_E` (Disney
+Plus), `collect-and-praise-2026` → `em2AiE5_cvs` (Netflix),
+`trinity-2026` → `oMeVvhr7GZw` (Netflix).
+- **Rejected**: `miss-governor`'s candidate (oEmbed returns nothing, unusable —
+  same verdict as the October sweep). TMDB's only Collect & Praise video is the
+  "Druski Announcement" teaser, not the trailer; the real one was found by
+  pulling YouTube ids out of the trade coverage and oEmbed-ing each — two of the
+  three were a BET Awards clip and an ET segment, correctly discarded.
+- **The reverse of the documented 72 Hours bug.** `give-me-some-sugah-2026` had
+  the trailer pinned on its FILMS entry but its COMING_SOON row still read
+  `"trailer": null`, which silently suppressed the hype vote on an unreleased
+  title and left the Coming Soon player empty. Wired the row (plus its real
+  poster/backdrop, which were also null). Audited the whole catalog for the
+  mismatch in both directions afterwards: **clean**.
+- Note the COMING_SOON rows are **spaced** JSON (`"id": "cs-…"`), not the
+  compact form used elsewhere — a regex written for one silently matches
+  nothing in the other. Cost a failed edit here.
+
+### Art flags cleared
+`catalog-health.cjs` had flagged three, all verified 200 before baking:
+`soul-patrol-2026` lost `nobd`, `give-me-some-sugah-2026` lost both `nopo` and
+`nobd`. Restating the pattern because it keeps recurring: **`nopo`/`nobd` are a
+snapshot of what TMDB had the day a title was added, not a property of the
+title** — re-check as a marketing campaign ramps.
+
+### The Trailer Drop (`#trailerDrop` / `paintTrailerDrop` / `trailerDropItems`)
+The "make trailers prominent" half of the ask. Trailers previously only existed
+as a button on a film page, a marquee CTA and a hover preview — nothing on home
+led with them. New dark-stage rail sitting **directly under This Week at The
+Table**, above the holiday shelf and the grid. That placement is deliberate and
+still inside the review-focused guardrail: it is real film content that routes
+into film pages where people vote, not an engagement game, so it does not
+outrank the voting block — it follows it.
+- **Derived, never hand-kept.** A card requires a REAL trailer pinned on the
+  catalog entry AND a REAL date from one of the two sources the slate already
+  trusts (a live `FEATURED` moment or a dated COMING_SOON row). No trailer, no
+  card — so a play button can never open nothing — and cards retire themselves
+  as `until` dates pass. Upcoming leads, then what just landed, newest first.
+- **Honesty fixes caught in the first render**, both worth keeping: the card was
+  printing `f.where[0]` beside the countdown, which rendered "In 32 days · Rent"
+  on Children of Blood and Bone — but `Rent` is the documented *generic
+  placeholder for an unconfirmed home*, not a platform, so it read as a claim
+  that an unreleased film was already rentable. Now suppressed for
+  `Rent`/`Buy`. And a 90-day horizon let The Thomas Crown Affair in at "In 3
+  months," which is not a drop; tightened to 75 days (the slate carries the long
+  runway). Section hides itself below 3 cards rather than showing a stub rail.
+- Art is a CSS `background-image`, deliberately **not** `posterInner()` — that
+  helper needs a positioned ancestor and is the bug that once rendered a poster
+  at full-viewport size. Spotlight sweep carries the `translateZ(0)` +
+  `isolation:isolate` WebKit clip hardening from the start, and all motion is
+  off under `prefers-reduced-motion`.
+- Verified desktop + mobile: 9 cards, every one resolving to a real trailer,
+  correct DOM position, labels correct, zero overflow, zero console errors;
+  gating re-checked on all four touched titles (Collect & Praise and Trinity
+  vote normally; The Trust and Give Me Some Sugah show the coming badge, and
+  Sugah now shows the hype vote). `scripts/verify.cjs` PASS (16 routes × 2
+  viewports, 1,335 films, 0 dupes). OG cards generated for all three new titles.
+
+### Left for the owner / next pass
+- `release-watch.md` still lists 26 candidates in the Dec 10–Feb 8 window, and
+  `soon-watch.md` 16 date drifts. Most of those drifts are the usual trap (TMDB
+  reporting a festival or wide date against our limited/announced one) — verify
+  with the `/release_dates` **type** breakdown before changing any of them.
+- The seed is still unrun: live newest is `the-only-archive-is-him` (Sep 21), so
+  the Aaron Pierre cover, the Denzel feature, the Christmas piece and the GQ
+  patch are all written and committed but not published. The home banner points
+  at the Christmas piece, which is still not live.
