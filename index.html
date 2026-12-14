@@ -9143,6 +9143,11 @@ function rotWindow(ids,perWeek,salt){
 }
 /* The strata the audit found at or near zero exposure. Kept as one predicate
    so any surface that wants guaranteed catalog depth can reuse it. */
+/* CURRENTLY UNUSED. This was weekBallot's `deep` stratum until 2026-12-14,
+   when the ballot was rebalanced to lead with current/streaming titles. Kept,
+   not deleted, because it is the one place that defines "strata the site has
+   never surfaced" and it is the obvious hook if deep-catalogue exposure is
+   ever wanted back on a shelf of its own. */
 function underFeatured(f){
   if(!f) return false;
   if(f.type==='tv') return true;
@@ -9158,44 +9163,94 @@ function underFeatured(f){
    Biased to titles that ALREADY have real votes so the ballot leads with
    genuine activity — NOTHING is seeded or faked; every count is the live
    Supabase tally, and titles at zero just wear the honest invite state. */
+/* What someone can actually go watch tonight on a service they pay for, or
+   something recent enough that they came here looking for it. Owner's call
+   (2026-12-14): "we want those newer subjects to be at the top because that's
+   what people are typically looking for."
+   Both spellings of the drifted `where` values are listed on purpose — the
+   catalog carries Prime AND Prime Video, Max AND HBO Max. 'Rent' and 'Buy' are
+   NOT here: they are the documented generic placeholder for an unconfirmed
+   home, not a service, so they can never qualify a title on their own. */
+var MAJOR_STREAMERS=['Netflix','Prime','Prime Video','Hulu','Max','HBO Max','HBO',
+  'Paramount+','Peacock','Apple TV+','Disney+','BET+','Starz'];
+function onMajorStreamer(f){
+  var w=(f&&f.where)||[];
+  for(var i=0;i<w.length;i++){ if(MAJOR_STREAMERS.indexOf(w[i])>=0) return true; }
+  return false;
+}
+function isCurrentPick(f){
+  if(!f) return false;
+  if(f.year>=2022) return true;
+  /* On a service, but there is still a floor. Without one the pool filled with
+     things like That's So Raven (2003) and a 2008 stand-up special that happen
+     to be free somewhere — true, but not what the owner means by "newer
+     subjects." Tubi is deliberately NOT a qualifying service here for the same
+     reason, and because it already has its own shelf further down. */
+  return onMajorStreamer(f) && f.year>=2015;
+}
 function weekBallot(){
   function ok(f){ return f && !f.noart && !f.nopo && homeOurs(f) && !upcomingSoonEntry(f); }
   function nv(f){ return (f.votes.for||0)+(f.votes.against||0); }
   function idOf(f){ return f.id; }
   var elig=FILMS.filter(ok);
   /* Three strata, each on its own cooldown window, so the ballot always
-     carries a reason to vote AND always carries something the site has never
-     shown before.
-       contested — somebody ruled, nobody confirmed. These are the ties the
-                   site actually exists to break, and they are where a new
-                   vote changes the number instead of padding a sweep.
-       deep      — the strata that were sitting at zero exposure.
-       rest      — everything else, so the ballot never gets so obscure that
-                   nobody recognises a single poster. */
+     carries a reason to vote AND never recycles the same titles.
+       contested — somebody ruled, nobody confirmed, AND you can go watch it
+                   now. These are the ties the site exists to break.
+       current   — recent or on a service people actually subscribe to. This
+                   is the bulk of the ballot.
+       rest      — the back catalogue, kept to a token share.
+
+     REBALANCED 2026-12-14. The previous split was contested 4 / deep 4 /
+     rest 8, where `deep` was underFeatured() — TV, docs and pre-1980 film.
+     That was built in September to stop the same ten famous titles recycling,
+     and it worked, but it swung the SECOND block on the page to a median year
+     of 2014 with nothing at all from 2023 or later: a visitor landed on Mean
+     Johnny Barrows (1975) and Malcolm & Eddie (1996) above the fold.
+     The cooldown is not what caused that and is fully kept — the current pool
+     alone is 579 titles, which is 48 weeks of 12-a-week with no repeat, so
+     rotation survives intact. The old strata still get surfaced, just in the
+     shelves built for them further down the page: Classics worth going back
+     to, New & noteworthy on TV, and Documentaries. */
   /* The three pools MUST be disjoint. When they overlapped, a film sitting in
      both `deep` and `rest` could be drawn by the deep window one week and the
      rest window the next, which put a title back on the ballot after seven
      days and quietly defeated the whole cooldown. A 60-week simulation caught
      it (Uptown Saturday Night, gap of 1). Each film now belongs to exactly one
      pool, so a pool's window is a real cooldown. */
-  var contested=[], deep=[], rest=[];
+  var contested=[], current=[], rest=[];
   elig.forEach(function(f){
-    var n=nv(f);
-    if(n>0&&n<4) contested.push(f.id);
-    else if(underFeatured(f)) deep.push(f.id);
+    var n=nv(f), cur=isCurrentPick(f);
+    if(cur && n>0 && n<4) contested.push(f.id);
+    else if(cur) current.push(f.id);
     else rest.push(f.id);
   });
   var pick=[];
   function take(list,n,salt){
     rotWindow(list,n,salt).forEach(function(id){
-      if(pick.indexOf(id)<0 && pick.length<12) pick.push(id);
+      if(pick.indexOf(id)<0) pick.push(id);
     });
   }
-  take(contested,4,1);
-  take(deep,4,2);
-  take(rest,8,3);
-  if(pick.length<12) take(rest,24,4);   // last resort if a stratum came back thin
-  return seededShuffle(pick,(HOME_SEED+5)>>>0).slice(0,12);   // display order only
+  /* ONE window per pool, fixed stride, NO fallback window — this is the whole
+     cooldown guarantee and it is easy to break. rotWindow starts its slice at
+     week*perWeek, so a second call on the same list with a different salt or
+     stride walks at a different rate and re-draws titles the first window
+     already spent. A fallback `take(current,24,4)` did exactly that and a
+     52-week simulation came back with 134 repeats, one of them a gap of a
+     single week. Fixed strides that already sum to 12 mean no fallback is
+     ever needed:
+       contested 3 + current 10 + rest 2 = 15 max, and 12 minimum even when
+       contested is empty (which it is whenever nothing has 1-3 votes yet).
+     Concatenation order is the priority order, and the trim to 12 drops from
+     the tail, so contested is never what gets cut — the back-catalogue pair
+     only reaches the page in weeks when contested came back thin. */
+  take(contested,3,1);
+  take(current,10,2);
+  take(rest,2,3);
+  /* Trim BEFORE the shuffle. Shuffling first and slicing after would make the
+     cut random, which silently defeats the priority order above — a contested
+     tie could be dropped while a back-catalogue filler survived. */
+  return seededShuffle(pick.slice(0,12),(HOME_SEED+5)>>>0);   // display order only
 }
 function paintWeekTable(){
   var el=byId('weekTable'); if(!el)return;
@@ -11699,9 +11754,18 @@ function renderHome(){
   var focus=app.curation.featured.concat(['sinners','nickel','woman-king','moonlight','getout','beale','rye-lane','judas','black-panther','creed'])
     .filter(function(id,i,a){return a.indexOf(id)===i;})
     .filter(function(id){var f=find(id);return f&&homeOurs(f)&&f.type!=='tv';});
+  /* The grid used to pad from the WHOLE catalogue and then seededShuffle the
+     lot, so the default "Curated" view was effectively a random draw across
+     fifty years — some weeks all 2026, some weeks all 1970s. Pad from the
+     current pool first (recent or on a real service) so the biggest grid on
+     the page reliably shows what people came looking for; the full catalogue
+     is still the fallback if that pool ever runs thin, and the Newest / Most
+     voted chips are untouched. */
   if(focus.length<12){
-    var pad=FILMS.filter(function(f){return !f.noart&&f.type!=='tv'&&homeOurs(f)&&focus.indexOf(f.id)<0;}).map(function(f){return f.id;});
-    focus=focus.concat(pad);
+    var base=FILMS.filter(function(f){return !f.noart&&f.type!=='tv'&&homeOurs(f)&&focus.indexOf(f.id)<0;});
+    var cur=base.filter(isCurrentPick).map(function(f){return f.id;});
+    focus=focus.concat(cur);
+    if(focus.length<12) focus=focus.concat(base.map(function(f){return f.id;}));
   }
   if(HOME_SORT==='popular'){
     // most votes first (the crowd decides), curated order breaks ties

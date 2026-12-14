@@ -5377,3 +5377,73 @@ outrank the voting block — it follows it.
   the Aaron Pierre cover, the Denzel feature, the Christmas piece and the GQ
   patch are all written and committed but not published. The home banner points
   at the Christmas piece, which is still not live.
+
+## Modern-first home: the ballot and the grid were showing the back catalogue (2026-12-14)
+Owner: "Try to keep more modern day films on the site and tuck away the classics
+under its own header as you scroll down... we want the more prominent things
+that's on Netflix and Prime and Hulu, HBO, Stars at the top because that's what
+people are typically looking for."
+
+Measured every top surface before changing anything, rather than reordering on
+a hunch. Three of the five were already modern and needed nothing; two were the
+whole problem.
+
+| Surface | Before | After |
+|---|---|---|
+| This Week at The Table | median **2014**, **0%** from 2023+, 17% streamer | median **2023**, 50% / 50% |
+| Mosaic (main grid) | random across 50 years (looked modern by luck) | constrained to the current pool |
+| The Trailer Drop | median 2026, 100% 2023+ | unchanged |
+| Classics shelf | median 1995, already bottom, own header | unchanged |
+| Holiday shelf | median 2016 — seasonal canon, correct | unchanged |
+
+- **The classics were already tucked away.** `#classicSection` ("Classics worth
+  going back to", vintage band) sits near the bottom, after the TV / Tubi /
+  stand-up / docs / shorts / sports shelves. No move was needed; the titles
+  leaking to the top were coming from somewhere else.
+- **`weekBallot()` was the real offender** — the second content block on the
+  page. Its September strata were contested 4 / **deep** 4 / rest 8, where
+  `deep` was `underFeatured()` (TV, docs, pre-1980 film). That split exists for
+  a good reason — it was the fix for "we have over done the same top movies" —
+  but it put Mean Johnny Barrows (1975) and Malcolm & Eddie (1996) above the
+  fold. Rebalanced to **contested 3 / current 10 / rest 2**, where `current` is
+  the new `isCurrentPick()`. The cooldown was NOT the cause and is fully kept:
+  the current pool alone is 490 titles, 49 weeks of 10-a-week with no repeat.
+- **`isCurrentPick(f)`** = `year>=2022`, or on a major service and `year>=2015`.
+  Both spellings of the drifted `where` values are listed (`Prime` AND `Prime
+  Video`, `Max` AND `HBO Max`). `Rent`/`Buy` are excluded — they are the
+  documented placeholder for an unconfirmed home, not a service. **Tubi is
+  excluded too**: with it in, the pool filled with That's So Raven (2003) and a
+  2008 stand-up special, which are genuinely streaming but are not what the
+  owner means by newer subjects — and Tubi already has its own shelf.
+- **The mosaic** padded from the WHOLE catalogue and then `seededShuffle`d the
+  lot, so the default Curated view was a random draw across fifty years. It
+  only looked modern the week I measured it. Now pads from the current pool
+  first, full catalogue as fallback; the Newest / Most voted chips are untouched.
+
+### Two bugs I introduced and caught in simulation, both worth remembering
+1. **Colliding rotation windows.** My first version kept a fallback
+   `take(current,24,4)` for when a stratum came back thin. `rotWindow` starts
+   its slice at `week*perWeek`, so a second call on the same list with a
+   different salt AND stride walks at a different rate and re-draws titles the
+   first window already spent. A 52-week simulation returned **134 repeats, one
+   with a gap of a single week** — the exact failure the September pools fix.
+   Fixed by making the strides sum to 12 on their own (3+10+2=15 max, 12 even
+   when contested is empty) so **no fallback window is ever needed**. Rule:
+   one window per pool, one stride, no second call on the same list.
+2. **Trim after shuffle made the trim random.** The function ends
+   `seededShuffle(pick).slice(0,12)`. With 15 candidates that drops 3 at
+   random, so a contested tie could be cut while back-catalogue filler
+   survived — and my own code comment claimed the opposite. Now
+   `seededShuffle(pick.slice(0,12))`: trim first, shuffle for display only.
+- **`contested` is 0 in the sandbox** because the tests mock Supabase to `[]`,
+  so no vote counts load and nothing can have 1-3 verdicts. That is why the
+  fallback fired every single week in simulation and the bug was so visible.
+  Simulated both regimes as a result: with votes injected (production-like) the
+  ballot is **64% from 2022+, 70% on a major service, 0% pre-2010**, exactly 12
+  titles every week, earliest repeat at week 36.
+- `underFeatured()` now has no caller. Kept with a note rather than deleted —
+  it is the one definition of "strata never surfaced" and the obvious hook if
+  deep-catalogue exposure is ever wanted back as its own shelf.
+- Verified: `scripts/verify.cjs` PASS (16 routes × desktop/mobile, 1,335 films,
+  0 dupes, 0 overflow, 0 errors) plus the before/after surface measurements in
+  the table above.
