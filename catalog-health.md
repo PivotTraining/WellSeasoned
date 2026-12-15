@@ -1,13 +1,9 @@
-# Catalog health — 2026-12-08
+# Catalog health — 2026-12-15
 
-## Art now available (3)
-- soul-patrol-2026: backdrop now on TMDB (/svYJolViDboW44AVC12PdkbJ8Ec.jpg) — nobd can come off
-- give-me-some-sugah-2026: poster now on TMDB (/jCo0WJZtVqAlNfgB4mthc5yGyuy.jpg) — nopo can come off
-- give-me-some-sugah-2026: backdrop now on TMDB (/pYTJdpmmRNyLTGRPMNfA2SZIOjj.jpg) — nobd can come off
+## Art now available (0)
+- nothing
 
-## Trailer candidates (4)
-- give-me-some-sugah-2026: candidate tLdpJLVaVRQ "Official Trailer" — verify the channel before wiring
-- a-proud-family-wizmas-2026: candidate 8NRj-jl7n_E "Trailer" — verify the channel before wiring
+## Trailer candidates (2)
 - miss-governor: candidate FLiJiBTLdFM "Official Trailer" — verify the channel before wiring
 - emma-and-bruce-willis-the: candidate wY_w_vPoz9s "‘Emma and Bruce Willis – The Unexpected Jour" — verify the channel before wiring
 
