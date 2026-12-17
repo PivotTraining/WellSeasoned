@@ -1,14 +1,10 @@
 # Coming Soon watch
 
-_Generated 2026-12-11 by scripts/soon-watch.cjs. Report only — nothing here is applied automatically._
+_Generated 2026-12-17 by scripts/soon-watch.cjs. Report only — nothing here is applied automatically._
 
-## Release dates that moved (16)
+## Release dates that moved (12)
 
-- `cs-1753884` **The Four: No One Fights Alone** — we say 2026-12-11, TMDB says 2026-12-04 (-7 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1405200` **Ben'Imana** — we say 2027-02-03, TMDB says 2026-10-18 (-108 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
-- `cs-1630464` **Clarissa** — we say 2026-12-11, TMDB says 2026-10-04 (-68 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
-- `cs-1003596` **Avengers: Doomsday** — we say 2026-12-16, TMDB says 2026-12-18 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
-- `cs-1170608` **Dune: Part Three** — we say 2026-12-16, TMDB says 2026-12-18 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-621304` **Children of Blood and Bone** — we say 2027-01-14, TMDB says 2027-01-15 (+1 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1384758` **Ice Age: Boiling Point** — we say 2027-02-03, TMDB says 2027-02-05 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-1397972` **Panic Carefully** — we say 2027-02-25, TMDB says 2027-04-09 (+43 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
@@ -21,9 +17,8 @@ _Generated 2026-12-11 by scripts/soon-watch.cjs. Report only — nothing here is
 - `cs-216527` **Avatar 4** — we say 2029-12-19, TMDB says 2029-12-21 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 - `cs-393209` **Avatar 5** — we say 2031-12-17, TMDB says 2031-12-19 (+2 days). Check the trades before changing it; TMDB sometimes carries a festival date as the release.
 
-## Trailers now available (3)
+## Trailers now available (2)
 
-- `cs-1559982` **Give Me Some Sugah** — candidate `tLdpJLVaVRQ` ("Official Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
 - `cs-1397972` **Panic Carefully** — candidate `sjLK-uc_axg` ("Official Teaser Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
 - `cs-911916` **Spider-Man: Beyond the Spider-Verse** — candidate `pDFKv81BxFU` ("Official Trailer"). **Verify the channel via oEmbed before wiring it** — TMDB indexes re-uploads, and an unofficial upload can be pulled at any time.
 
