@@ -11642,7 +11642,7 @@ function paintTonight(){
       '<div id="tpSpot" class="tp-spot"></div>'+
       '<div class="tp-sec">'+
         '<h1 class="tp-h">What are we watching <em>tonight?</em></h1>'+
-        '<p class="tp-sub">Pick a mood and the whole plate changes. '+fmt(n)+' films and shows, scored by critics and by you. '+
+        '<p class="tp-sub">Choose a mood, filter by streaming service, then compare up to three picks from our collection of '+fmt(n)+' films and shows. <button type="button" style="cursor:pointer;color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:underline" onclick="openTeach()">How scores work</button> · '+
           '<a href="https://www.instagram.com/wellseasonedreviews/" target="_blank" rel="noopener">@wellseasonedreviews</a></p>'+
         '<div id="tpMoods" class="tp-moods" role="tablist" aria-label="Moods"></div>'+
         '<div id="tpSvc" class="tp-svc" aria-label="Streaming services"></div>'+
@@ -17395,7 +17395,7 @@ function forgetTmdbKey(){
 if('scrollRestoration' in history){ try{ history.scrollRestoration='manual'; }catch(e){} }
 applyMeta(); loadState();
 try{ if(!TMDB_KEY) TMDB_KEY=localStorage.getItem('ws_tmdb_key')||''; }catch(e){}
-renderHome(); renderAuthSlot(); hydrateFromTMDB(); authRestore(); ensureIdentity(); refreshAdminUI(); maybeIntro();
+renderHome(); renderAuthSlot(); hydrateFromTMDB(); authRestore(); ensureIdentity(); refreshAdminUI(); // Start directly on the picks. Score help stays available on demand.
 /* Keep a long-open tab's session fresh in the background, so it doesn't rely on
    an exactly-in-time refresh the moment a user finally clicks something. */
 setInterval(function(){ if(haveSession()&&!sessionFresh())ensureFreshIdentity(); },240000);
