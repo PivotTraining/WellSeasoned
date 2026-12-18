@@ -2862,7 +2862,26 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
   .tp .qv:hover{border-color:#fff;color:#fff}
   .tp .qv.for.on{background:var(--gold);border-color:var(--gold);color:#241703}
   .tp .qv.against.on{background:var(--paprika);border-color:var(--paprika);color:#fff}
-  .tp-spon{display:flex;justify-content:flex-end;margin-top:4px}
+  #tpCompare{margin:0 0 16px}
+#tpCompare[hidden]{display:none}
+.tp .ws-partner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#eee1ca}
+.ws-partner a{color:var(--gold-soft);font-weight:bold}
+#compareContent{max-width:980px;padding-block:38px 80px}
+#compareContent h1{font:normal clamp(38px,6vw,72px)/1.07 var(--serif);margin:14px 0}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:16px;margin:24px 0}
+.ws-choice{background:var(--panel);border:1px solid var(--deep);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ws-head{display:flex;gap:14px;align-items:center;min-height:120px}
+.ws-head img{width:76px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.ws-head h2{font:normal 29px/1.04 var(--serif);margin-bottom:8px;overflow-wrap:anywhere}
+.ws-choice small,#compareContent p{color:var(--ink-2);line-height:1.5}
+.ws-verdict{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--deep);padding-top:12px;font-weight:700;gap:6px}
+.ws-verdict b{font-size:21px}
+.ws-choice .btn{margin-top:auto;text-align:center;white-space:normal}
+.ws-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ws-choice a:not(.btn){color:var(--ink);text-align:center;text-decoration:underline}
+@media(max-width:800px){.ws-grid{grid-template-columns:1fr}.ws-choice{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}.ws-head{grid-column:1/-1;min-height:0}.ws-head img{width:52px}.ws-verdict{display:block;font-size:13px}.ws-verdict b{display:block}.ws-choice .btn{margin:auto 0;font-size:13px;padding:12px 5px}}
+.ws-story{grid-column:1/-1;font-size:15px;line-height:1.5}.ws-story summary{cursor:pointer;color:var(--gold-ink);font-weight:700}.ws-story p{margin-top:8px}.ws-head img[hidden]{display:none}
+.tp-spon{display:flex;justify-content:flex-end;margin-top:4px}
   .tp-spon a{font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(246,236,215,.5);text-decoration:none;border-bottom:1px dashed rgba(246,236,215,.3);padding-bottom:3px}
   .tp-spon a:hover{color:var(--gold-soft)}
   .tp-cd{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#5E140C,#BE3B18 60%,#E49B0B)}
@@ -3260,7 +3279,7 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
           <button class="btn btn-ghost" onclick="openAuth('signup')">Create account</button>
         </div>
         <div class="plan feature">
-          <span class="p-tag">Most popular</span>
+          <span class="p-tag">Founding rate</span>
           <h3>The Regular</h3><div class="p-price">$6<small>/mo · at launch</small></div>
           <p class="p-note">For the one who plans the whole watch night. Billing opens at launch — join the waitlist and lock in founding-member pricing.</p>
           <ul>
@@ -3286,7 +3305,8 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
   </section>
 
   <!-- ============ ADVERTISE (rate card / media kit) ============ -->
-  <section class="view" data-view="advertise" aria-label="Advertise">
+  <section class="view" data-view="compare" aria-label="Compare tonight’s picks"><div class="wrap" id="compareContent"></div></section>
+<section class="view" data-view="advertise" aria-label="Advertise">
     <div class="wrap" id="advertiseContent"></div>
   </section>
 
@@ -7808,6 +7828,7 @@ function rerenderActive(){
      after the first paint. Without them here the Gap board renders empty on a
      direct load and Just Dropped shows every film as unscored forever, since
      nothing else ever calls them again. */
+  else if(v==='compare')renderComparison(parseHash().arg);
   else if(v==='gap')renderGap(); else if(v==='dropped')renderDropped();
   else if(v==='unchallenged')renderUnchallenged();
   else if(v==='dropnight')renderDropNight();
@@ -8072,7 +8093,7 @@ function setActiveNav(view){
 /* Hash-based routing so every view (and every film) has a shareable, back-button-able URL.
    go() writes the hash; the hashchange listener does the actual render, so links pasted
    straight into the address bar (e.g. .../#/film/sinners) open the right screen. */
-var KNOWN_VIEWS={dropnight:1,unchallenged:1,gap:1,dropped:1,home:1,film:1,browse:1,critic:1,vault:1,you:1,join:1,ranked:1,theaters:1,legal:1,curate:1,soon:1,submit:1,artist:1,word:1,read:1,bracket:1,inbox:1,apply:1,couch:1,advertise:1,kids:1,shop:1,pulse:1,events:1,kitchen:1,'perfect-ten':1,wire:1};
+var KNOWN_VIEWS={compare:1,dropnight:1,unchallenged:1,gap:1,dropped:1,home:1,film:1,browse:1,critic:1,vault:1,you:1,join:1,ranked:1,theaters:1,legal:1,curate:1,soon:1,submit:1,artist:1,word:1,read:1,bracket:1,inbox:1,apply:1,couch:1,advertise:1,kids:1,shop:1,pulse:1,events:1,kitchen:1,'perfect-ten':1,wire:1};
 function hashFor(view,arg){
   if(!view||view==='home')return '#/';
   if(arg==null||arg==='')return '#/'+view;
@@ -8137,6 +8158,7 @@ function render(view,arg){
   else if(view==='shop')renderShop();
   else if(view==='submit')renderSubmit();
   else if(view==='soon')renderSoon();
+  else if(view==='compare')renderComparison(arg);
   else if(view==='advertise')renderAdvertise();
   else if(view==='events')renderEvents();
   else if(view==='dropnight')renderDropNight();
@@ -11624,9 +11646,11 @@ function paintTonight(){
           '<a href="https://www.instagram.com/wellseasonedreviews/" target="_blank" rel="noopener">@wellseasonedreviews</a></p>'+
         '<div id="tpMoods" class="tp-moods" role="tablist" aria-label="Moods"></div>'+
         '<div id="tpSvc" class="tp-svc" aria-label="Streaming services"></div>'+
+        '<button hidden id="tpCompare" class="tp-b go" onclick="compareTonight()">Compare tonight’s picks ↗</button>'+
         '<div class="rail-wrap"><button class="rail-btn prev" aria-label="Scroll back" onclick="railBy(this,-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div id="tpRail" class="rail"></div><button class="rail-btn next" aria-label="Scroll forward" onclick="railBy(this,1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
         '<div class="tp-spon"><a href="javascript:void 0" onclick="openServe();return false">Can’t decide? Pick something for me</a></div>'+
       '</div>'+
+      '<div class="tp-sec ws-partner"><span>Black-owned brand? Sponsor a collection from $250/week.</span><a href="#/advertise" onclick="track(\'sponsor_rates_click\')">See placements &amp; rates →</a></div>'+
       '<div id="tpCount" class="tp-sec"></div>'+
       '<div class="tp-sec"><div class="tp-mail"><div><h3>Tonight’s pick, in your inbox.</h3>'+
         '<p>Get on the list for the Friday email: the weekend’s best plate, one note a week. It’s launching soon, and the list hears first.</p></div>'+
@@ -11655,9 +11679,57 @@ function tpPaintPlate(){
   byId('tpSvc').innerHTML=['Any'].concat(svcs).map(function(s){
     return '<button class="'+(s===TP.svc?'on':'')+'" onclick="tpSetSvc(\''+esc(s)+'\')">'+(s==='Any'?'Anywhere':esc(s))+'</button>';
   }).join('');
+  byId('tpCompare').hidden=TP.pool.length<2;
   byId('tpRail').innerHTML=TP.pool.length?TP.pool.slice(0,18).map(cardHTML).join(''):
     '<p class="tp-sub">Nothing in this mood on '+esc(TP.svc)+' yet.</p>';
   tpPaintSpot();
+}
+function pickService(f,svc){
+  var w=(f.where||[])[0];
+  if(svc&&svc!=='Any'&&tpHasSvc(f,svc))return svc;
+  return w==='Prime Video'?'Prime':w;
+}
+function voteCountText(f){
+  var n=f.votes.for+f.votes.against;
+  return fmt(n)+(n===1?' vote':' votes');
+}
+function compareTonight(){
+  var pool=tpIds(tpSpotList().slice(TP.i,TP.i+1).concat(TP.pool));
+  if(pool.length<2)return;
+  track('compare_start',{mood:TP.mood,service:TP.svc});
+  go('compare',[TP.svc].concat(pool.slice(0,3).map(function(f){return f.id;})).join(','));
+}
+function renderComparison(arg){
+  var parts=String(arg||'').slice(0,500).split(',',4), svc=parts.shift();
+  if(TP_SVCS.indexOf(svc)<0)svc='Any';
+  var picks=tpIds(parts.map(find).filter(tpOk));
+  var el=byId('compareContent');
+  if(picks.length<2){
+    el.innerHTML='<h1>These picks are unavailable.</h1><a class="btn btn-gold" href="#/">Choose a new lineup</a>';
+    return;
+  }
+  el.innerHTML='<span class="eyebrow">Movie night · Well Seasoned</span><h1>What’s making the cut?</h1>'+
+    '<p>The Kitchen is our critics. The Table is everyone who voted. Check the vote count before you call a winner.</p>'+
+    '<div class="ws-tools"><button class="btn btn-gold" onclick="shareComparison()">Share with the group</button><a class="btn btn-ghost" href="#/">Change picks</a></div>'+
+    '<div class="ws-grid">'+picks.map(function(f){
+      var poster=servePoster(f), w=pickService(f,svc), ts=f.votes?tableScore(f):null;
+      var url=w?watchUrl(w,f.title):justWatchUrl(f.title);
+      return '<article class="ws-choice"><div class="ws-head">'+(poster?'<img alt="" onerror="this.hidden=true" src="'+esc(poster)+'">':'')+
+        '<div><h2>'+esc(f.title)+'</h2><small>'+esc([f.year,effGenre(f),f.type==='tv'?'Series':f.rt].filter(Boolean).join(' · '))+'</small></div></div>'+
+        (f.syn?'<details class="ws-story"><summary>What it’s about</summary><p>'+esc(f.syn)+'</p></details>':'')+
+        '<div class="ws-verdict"><span>Kitchen<br><small>Critics</small></span><b>'+(f.k==null?'Pending':esc(String(f.k))+'%')+'</b></div>'+
+        '<div class="ws-verdict"><span>Table<br><small>'+(ts==null?'Awaiting score':voteCountText(f))+'</small></span><b>'+(ts==null?'Pending':ts+'%')+'</b></div>'+
+        '<a class="btn btn-gold" target="_blank" rel="noopener" onclick="track(\'compare_watch\')" href="'+esc(url)+'">'+(w&&w!=='Rent'?'Find on '+esc(w):'Where to watch')+' ↗</a>'+
+        '<a href="'+esc(hashFor('film',f.id))+'">Details &amp; vote</a></article>';
+    }).join('')+'</div><p>Streaming catalogs change. Check availability and any rental fees with the provider.</p>';
+}
+function shareComparison(){
+  var url=location.href.split('#')[0].split('?')[0]+location.hash;
+  track('compare_share_click');
+  if(navigator.share){
+    navigator.share({title:'Well Seasoned',text:'Which one are we watching tonight?',url:url})
+      .catch(function(e){ if(e.name!=='AbortError')copyShareLink('compare',url); });
+  }else copyShareLink('compare',url);
 }
 function tpSpotList(){ return TP.pool.filter(function(f){ return servePoster(f); }).slice(0,5); }
 function tpPaintSpot(){
@@ -11670,7 +11742,7 @@ function tpPaintSpot(){
   var f=list[TP.i], md=tpMood(), still=tpReduce();
   var p=servePoster(f), bd=f.backdrop||p;
   var ts=f.votes?tableScore(f):null;
-  var w=(f.where||[])[0];
+  var w=pickService(f,TP.svc);
   var v=app.votes[f.id];
   var bars=list.length>1?'<div class="tp-bars">'+list.map(function(x,i){
     return '<button aria-label="Show '+esc(x.title)+'" onclick="tpGo('+i+')" class="'+(i<TP.i?'done':(i===TP.i?'on':''))+'"><i><b></b></i></button>';
@@ -11685,7 +11757,7 @@ function tpPaintSpot(){
         '<div class="tp-meta">'+meta+'</div>'+
         '<div class="tp-rings">'+
           '<div class="tp-ring">'+auraRing(f.k,tier(f.k),64,true)+'<small>The Kitchen<br>critics</small></div>'+
-          '<div class="tp-ring">'+auraRing(ts,tier(ts),64,true)+'<small>The Table<br>'+(ts==null?'be the first':'viewers')+'</small></div>'+
+          '<div class="tp-ring">'+auraRing(ts,tier(ts),64,true)+'<small>The Table<br>'+(ts==null?'be the first':voteCountText(f))+'</small></div>'+
         '</div>'+
         '<div class="tp-acts">'+
           (w?'<a class="tp-b go" href="'+esc(watchUrl(w,f.title))+'" target="_blank" rel="noopener" onclick="track(\'watch_click\',{film:\''+esc(f.id)+'\',svc:\''+esc(w)+'\',src:\'tonight\'})">'+(w==='Rent'?'Find where to rent':'Watch on '+esc(w))+' ↗</a>':'')+
@@ -11718,7 +11790,7 @@ function tpVote(ev,id,side){
 function tpSignup(ev){
   ev.preventDefault();
   var i=byId('tpEmail'), e=i?i.value.trim():'';
-  submitSignup(e,'tonights_pick',function(ok){ if(ok&&i) i.value=''; });
+  submitSignup(e,'tonights_pick',function(ok,fresh){ if(ok&&i) i.value=''; if(fresh)track('friday_signup'); });
 }
 function tpPaintCountdown(items){
   var el=byId('tpCount'); if(!el) return;
@@ -13241,7 +13313,7 @@ function submitSignup(email,source,cb){
       body:JSON.stringify({email:email,source:source||null})})
       .then(function(r){
         if(r.status===409){ toast('You’re already on the list.'); if(cb)cb(true); return; }
-        if(r.ok){ toast('You’re on the list — we’ll be in touch.'); if(cb)cb(true); return; }
+        if(r.ok){ toast('You’re on the list — we’ll be in touch.'); if(cb)cb(true,true); return; }
         toast('Something went wrong. Try again in a bit.'); if(cb)cb(false);
       })
       .catch(function(){ toast('Something went wrong. Try again in a bit.'); if(cb)cb(false); });
@@ -16131,8 +16203,8 @@ var ADVERTISE_TIERS=[
   {name:'Shelf Sponsor', tag:'Presented By', price:'$250/wk · $800/mo', feature:false,
    note:'A clearly-labeled "Presented by [Brand]" tag on one themed shelf (a Vault collection, a genre rail, or a Browse category) for a defined run.',
    items:['One shelf, one sponsor at a time — never stacked','1-week minimum, discounted at the monthly rate','Logo (SVG/PNG, ~200×60) + a one-line tagline (60 char max) + your link','Swap the shelf or creative once per run at no charge','Goes live within 2 business days of asset approval']},
-  {name:'Featured Carousel Slot', tag:'Most visible', price:'$1,200/mo', feature:true,
-   note:'One slide in the home page spotlight carousel — the first thing visitors see — alongside genuinely-editorial picks. Clearly tagged "Sponsored," never blended into the editorial voice.',
+  {name:'Featured Carousel Slot', tag:'Spotlight', price:'$1,200/mo', feature:true,
+   note:'A reserved slide in the homepage spotlight rotation, subject to placement confirmation. Clearly tagged "Sponsored," never blended into the editorial voice.',
    items:['Limited to 1 of the rotating slots, to keep the carousel genuinely editorial-first','Backdrop image (1280×720) + headline (60 char) + dek (140 char) + your CTA link','Human-reviewed before it goes live, same bar as every editorial placement','Black-owned media/brands only — no exceptions','Monthly commitment, billed in advance']},
   {name:'Newsletter Mention', tag:'Coming soon', price:'—', feature:false,
    note:'A mention in the Well Seasoned email newsletter, once regular sends are live.',
@@ -16190,17 +16262,33 @@ function renderAdvertise(){
 /* Lead capture reuses the existing signups table (source column already
    exists, zero schema change) — same as the footer/waitlist email capture. */
 function openAdvertiseInquiry(tier){
+  var code=['shelf','carousel','newsletter','custom'][ADVERTISE_TIERS.findIndex(function(t){return t.name===tier;})]||'general';
+  track('sponsor_form_open',{placement:code});
   showModal('<button class="close" aria-label="Close" onclick="closeModal()">✕</button>'+
     '<h2>Request the media kit</h2><p class="m-sub">'+(tier?esc(tier)+' — ':'')+'we’ll follow up with pricing and specs.</p>'+
-    '<div class="cbox"><input id="adEmail" type="email" placeholder="you@brand.com" aria-label="Email">'+
-    '<div class="cbox-row"><span class="cbox-hint">Human-reviewed, no spam.</span><button class="btn btn-gold btn-sm" onclick="doAdvertiseInquiry()">Send</button></div></div>');
+    '<form class="cbox" onsubmit="doAdvertiseInquiry(event)" data-placement="'+code+'"><input id="adEmail" type="email" required autocomplete="email" placeholder="you@brand.com" aria-label="Email">'+
+    '<div class="cbox-row"><span class="cbox-hint">Human-reviewed, no spam.</span><button class="btn btn-gold btn-sm" type="submit">Request details</button></div><p role="status"></p></form>');
 }
-function doAdvertiseInquiry(){
-  var e=byId('adEmail')?byId('adEmail').value.trim():'';
-  submitSignup(e,'advertise',function(ok){ if(ok)closeModal(); });
+function doAdvertiseInquiry(ev){
+  ev.preventDefault();
+  var form=ev.currentTarget, code=form.dataset.placement;
+  var btn=form.querySelector('button'), msg=form.querySelector('[role=status]');
+  if(btn.disabled)return;
+  btn.disabled=true;
+  msg.textContent='Submitting…';
+  submitSignup(form.querySelector('input').value.trim(),'advertise_'+code,function(ok,fresh){
+    btn.disabled=false;
+    if(fresh){
+      track('sponsor_request_saved',{placement:code});
+      if(form.isConnected && byId('overlay').classList.contains('on'))closeModal();
+    }else{
+      msg.textContent=ok?'That email is already registered. Use “Email us directly” on the rate card to send this request.':'Could not save your request. Please retry or email hello@itswellseasoned.com.';
+    }
+  });
 }
 /* No backend at all — same "no spam surface" pattern as notifyContributor. */
 function emailAdvertiseInquiry(tier){
+  track('sponsor_email_click',{placement:tier});
   var subj='Advertise on Well Seasoned — '+tier;
   var body='Hi,\n\nI’m interested in the "'+tier+'" placement on Well Seasoned. A bit about us:\n\nCompany:\nBrand/outlet:\nBudget range:\n\nLooking forward to talking.';
   window.location.href='mailto:hello@itswellseasoned.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
