@@ -2810,19 +2810,19 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
   .tp-tick b{background:#211505;color:var(--gold-soft);padding:3px 6px;border-radius:4px;margin-right:8px;font-weight:700}
   .tp-tick .prem b{background:var(--paprika);color:#fff}
   @keyframes tpTick{to{transform:translateX(-50%)}}
-  .ali-feature{display:grid;grid-template-columns:32% 1fr auto;align-items:center;gap:24px;margin:16px auto;width:min(1136px,100% - 44px);background:#291409;border:1px solid #72401d;border-radius:18px;overflow:hidden;color:#fff3da;text-decoration:none}
-  .ali-feature img{width:100%;height:100%;min-height:136px;object-fit:cover;object-position:center top}
-  .ali-feature small{display:block;color:#ffc45c;font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
-  .ali-feature strong{display:block;font:400 clamp(26px,2.6vw,36px)/1.06 var(--serif);margin:6px 0}
-  .ali-feature b{color:#ffc45c;margin-right:24px;font-size:15px}
-  .ali-feature:hover,.ali-feature:focus-visible{border-color:#ffc45c}
+  .balcony-strip{display:grid;grid-template-columns:32% 1fr auto;align-items:center;gap:24px;margin:16px auto;width:min(1136px,100% - 44px);background:#291409;border:1px solid #72401d;border-radius:18px;overflow:hidden;color:#fff3da;text-decoration:none}
+  .balcony-strip img{width:100%;height:100%;aspect-ratio:5/2;min-height:136px;object-fit:cover}
+  .balcony-strip small{display:block;color:#ffc45c;font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+  .balcony-strip strong{display:block;font:400 clamp(26px,2.6vw,36px)/1.06 var(--serif);margin:6px 0}
+  .balcony-strip b{color:#ffc45c;margin-right:24px;font-size:15px}
+  .balcony-strip:hover,.balcony-strip:focus-visible{border-color:#ffc45c}
   @media(max-width:760px){
-    .ali-feature{width:calc(100% - 32px);grid-template-columns:32% 1fr;gap:6px 14px;margin-top:16px}
-    .ali-feature img{grid-row:1/3;min-height:142px}
-    .ali-feature span{padding:14px 10px 0 0}
-    .ali-feature small{font-size:10px}
-    .ali-feature strong{font-size:22px;margin-bottom:0}
-    .ali-feature b{font-size:13px;padding-bottom:14px}
+    .balcony-strip{width:calc(100% - 32px);grid-template-columns:32% 1fr;gap:6px 14px;margin-top:16px}
+    .balcony-strip img{grid-row:1/3;min-height:142px}
+    .balcony-strip span{padding:14px 10px 0 0}
+    .balcony-strip small{font-size:10px}
+    .balcony-strip strong{font-size:22px;margin-bottom:0}
+    .balcony-strip b{font-size:13px;padding-bottom:14px}
   }
   .tp-spot{position:relative;min-height:540px;display:grid;align-items:end;overflow:hidden;isolation:isolate}
   .tp-bg{position:absolute;inset:-50px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.35) brightness(.5);transform:scale(1.12)}
@@ -11538,6 +11538,21 @@ function refreshLeadStory(){
     paintLeadStory();
   });
 }
+/* The strip at the very top of the homepage: always the newest Balcony piece,
+   from the database or balcony/. LEAD_STORY stands in until the list loads. */
+var BALCONY_NEWEST=null;
+function balconyStripHTML(a){
+  var img=a.image||a.hero_image;
+  return '<a class="balcony-strip" id="balconyStrip" data-slug="'+esc(a.slug)+'" href="/read/'+encodeURIComponent(a.slug)+'" onclick="track(\'balcony_strip_click\')">'+
+    (img?'<img src="'+esc(img)+'" alt="" style="object-position:'+esc(a.hero_pos||'center')+'">':'<i></i>')+
+    '<span><small>From The Balcony</small><strong>'+esc(a.title)+'</strong></span>'+
+    '<b>Read the story →</b></a>';
+}
+function refreshBalconyStrip(a){
+  if(!a||!a.slug||!a.title) return;
+  BALCONY_NEWEST=a;
+  var el=byId('balconyStrip'); if(el&&el.getAttribute('data-slug')!==a.slug) el.outerHTML=balconyStripHTML(a);
+}
 var _leadSlides=[], _leadIdx=0, _leadTimer=null;
 var LEAD_ROT_MS=6500;
 function leadSlides(){
@@ -11940,10 +11955,7 @@ function paintTonight(){
     }
     var n=FILMS.filter(homeOurs).length;
     el.innerHTML=tick+
-      '<a class="ali-feature" href="/read/the-greatest-muhammad-ali-greatest-athlete-ever" onclick="track(\'balcony_ali_click\')">'+
-        '<img src="/images/balcony/ali-the-greatest.jpg" width="1984" height="794" alt="">'+
-        '<span><small>From The Balcony</small><strong>Was Muhammad Ali the greatest athlete ever?</strong></span>'+
-        '<b>Read the story →</b></a>'+
+      balconyStripHTML(BALCONY_NEWEST||LEAD_STORY)+
       '<div id="tpSpot" class="tp-spot"></div>'+
       '<div class="tp-sec">'+
         '<h1 class="tp-h">What are we watching <em>tonight?</em></h1>'+
@@ -12237,6 +12249,7 @@ function renderHome(){
   })();
   // The Word shelf — latest editorial, shown only once pieces exist
   loadArticles(function(list){
+    refreshBalconyStrip(list[0]);
     var s=byId('wordHomeSection'), g=byId('wordHomeGrid'); if(!s||!g)return;
     if(list.length){ g.innerHTML=list.slice(0,3).map(articleCard).join(''); s.style.display=''; }
     else s.style.display='none';
