@@ -41,6 +41,8 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   // never cache serverless API responses — they must be live
   if (url.pathname.indexOf('/api/') === 0) return;
+  // the Balcony list must be live too, or a new article reads as missing
+  if (url.pathname === '/data/balcony.json') return;
 
   // navigations (the SPA document): network-first, refresh the offline shell,
   // fall back to the cached shell when offline

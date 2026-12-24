@@ -6,6 +6,7 @@
 // having been noindex'd (see api/read.js for that fix).
 import films from './films.json' with { type: 'json' };
 import { BOARD_SLUGS } from './boards.js';
+import repoArticles from '../data/balcony.json' with { type: 'json' };
 
 const SUPABASE_URL = 'https://iherwgeuxwpapjreoofq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Owy8s8-j6LzxYhDmpCo53w_7ehrsGuh';
@@ -30,7 +31,8 @@ export default async function handler(req, res) {
     priority: '0.8',
   }));
 
-  let articleUrls = [];
+  const readUrl = (slug) => ({ loc: site + '/read/' + encodeURIComponent(slug), priority: '0.7' });
+  let articleUrls = repoArticles.map((a) => readUrl(a.slug));
   try {
     const r = await fetch(
       SUPABASE_URL + '/rest/v1/articles?published=eq.true&select=slug&order=created_at.desc&limit=500',
@@ -39,7 +41,8 @@ export default async function handler(req, res) {
     if (r.ok) {
       const rows = await r.json();
       if (Array.isArray(rows)) {
-        articleUrls = rows.map((a) => ({ loc: site + '/read/' + encodeURIComponent(a.slug), priority: '0.7' }));
+        const live = rows.map((a) => a.slug);
+        articleUrls = live.concat(repoArticles.map((a) => a.slug).filter((s) => !live.includes(s))).map(readUrl);
       }
     }
   } catch (e) { /* sitemap still ships with films + static pages if this fails */ }
