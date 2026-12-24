@@ -4971,7 +4971,7 @@ var FILMS=[
    tags:['Drama','Nollywood'],votes:{for:0,against:0},reviews:[]},
   {id:'benimana-2027',title:'Ben\'Imana',year:2027,rt:'1h 41m',genre:'Drama',k:null,t:null,scope:'ours',type:'movie',grad:'linear-gradient(160deg,#16252b,#06090c)',backdrop:'https://image.tmdb.org/t/p/w1280/nubSpIsDuoVPactRAdxfKafBaer.jpg',
    dir:'Marie-Clémentine Dusabejambo',cast:['Clémentine U. Nyirinkindi','Kesia Kelly Nishimwe','Arivere Kagoyire','Isabelle Kabano','Antoinette Uwamahoro','Leocadie Uwabeza','Aime Valens Tuyisenge','Hamida Uwimana'],moods:['Powerful'],era:'2020s',where:['Rent'],
-   syn:'Marie-Clementine Dusabejambo\'s Kinyarwanda-language feature on forgiveness after the genocide against the Tutsi. Won the Camera d\'Or at Cannes 2026.',
+   syn:'Marie-Clementine Dusabejambo\'s Kinyarwanda-language feature on forgiveness after the genocide against the Tutsi. Won the Camera d\'Or at Cannes 2026. Alexander opens it in U.S. theaters in 2027, with no day announced yet.',
    tags:['Drama','International'],votes:{for:0,against:0},reviews:[]},
   {id:'congo-boy-2026',title:'Congo Boy',year:2026,rt:'1h 31m',genre:'Drama',k:null,t:null,scope:'ours',type:'movie',grad:'linear-gradient(160deg,#2a1a0f,#0b0705)',backdrop:'https://image.tmdb.org/t/p/w1280/mCF79jj7s5KZAyqxvNGJxEnF32P.jpg',
    dir:'Rafiki Fariala',cast:['Bradley Fiomona Dembeasset','Christy Djomanda Louba','Pétruche Mbomba','Rosiana Kotozia','Gloria Ambacko','Dieufera Sana','Hubert Ngbolo','Zara Lucie Dobo'],moods:['Intense'],era:'2020s',where:['Rent'],
@@ -11407,7 +11407,7 @@ function trailerDropItems(){
   }
   for(var j=0;j<FILMS.length;j++){
     var f=FILMS[j]; if(!f||f.noart) continue;
-    var c=upcomingSoonEntry(f); if(c) push(f.id,c.date);
+    var c=upcomingSoonEntry(f); if(c&&c.date) push(f.id,c.date);   /* undated listings stay off the countdown */
   }
   /* Horizon: a trailer for something ten months out is not a drop. Keep the
      rail to what is nearly here or freshly landed; the slate already carries
@@ -11466,7 +11466,7 @@ function fallSlateItems(){
   for(var i=0;i<F.length;i++){ if(F[i]&&F[i].premiere) push(F[i].id,F[i].premiere); }
   for(var j=0;j<FILMS.length;j++){
     var f=FILMS[j]; if(!f||f.noart) continue;   /* scope handled in push() */
-    var c=upcomingSoonEntry(f); if(c) push(f.id,c.date);
+    var c=upcomingSoonEntry(f); if(c&&c.date) push(f.id,c.date);   /* undated listings stay off the countdown */
   }
   out.sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:0); });
   return out.slice(0,8);
@@ -12473,7 +12473,7 @@ function renderFilm(id){
           '<div class="room-lead">'+
             '<h1>'+esc(f.title)+'</h1>'+
             '<div class="room-meta">'+(f.dir&&f.dir!=='—'?(f.type==='tv'?'Created by ':'Dir. ')+esc(f.dir)+' &nbsp;·&nbsp; ':'')+f.year+' &nbsp;·&nbsp; '+f.rt+' &nbsp;·&nbsp; '+effGenre(f)+(f.type==='tv'?' &nbsp;·&nbsp; <strong>Series</strong>':'')+'</div>'+
-            (upcomingReleaseDate(f)?'<div class="coming-badge">🗓 Coming '+artDate(upcomingReleaseDate(f))+' — not out yet</div>':'')+
+            (upcomingReleaseDate(f)?'<div class="coming-badge">🗓 Coming '+(artDate(upcomingReleaseDate(f))||'soon, no date yet')+' — not out yet</div>':'')+
             '<span id="airingBadgeWrap">'+airingBadgeHTML(f)+'</span>'+
             /* An unreleased title has nowhere to watch — "Rent or buy"/"All
                options" would send people to a JustWatch search for a film that
@@ -12501,7 +12501,7 @@ function renderFilm(id){
       (soonC
         ? '<div class="soon-stage">'+
             '<div class="ss-copy">'+
-              '<span class="ss-ey">🗓 Premieres '+esc(artDate(soonC.date))+'</span>'+
+              '<span class="ss-ey">🗓 Premieres '+esc(artDate(soonC.date)||'date TBA')+'</span>'+
               '<b class="ss-h">The verdict opens on premiere day.</b>'+
               '<p class="ss-sub">Nobody has seen it yet — not the critics, not the table. The Kitchen and The Table both open the day it drops. For now, the trailer’s the only evidence.</p>'+
             '</div>'+
@@ -14858,7 +14858,7 @@ function fandangoUrl(title){
 /* If this title has a Coming Soon entry dated later than today, it isn't out
    yet — returns that ISO date. Used to (a) keep showtimes/ticket buttons off
    unreleased titles and (b) show a "Coming <date>" badge on the film page. */
-function upcomingReleaseDate(f){ var c=upcomingSoonEntry(f); return c?c.date:null; }
+function upcomingReleaseDate(f){ var c=upcomingSoonEntry(f); return c?(c.date||'TBA'):null; }   /* 'TBA' = listed, no day announced */
 /* The COMING_SOON entry a catalog film maps to when it hasn't been released yet
    (matched by title, dated in the future). Non-null means the title is not out —
    so its film page shows the hype vote, never the "seen it" Seasoned/Sent-it-back
