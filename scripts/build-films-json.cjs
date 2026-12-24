@@ -33,6 +33,18 @@ function extractLiteral(text, marker, open, close) {
 
 var FILMS = eval('(' + extractLiteral(src, 'var FILMS=', '[', ']') + ')');
 var WS_POSTERS = eval('(' + extractLiteral(src, 'var WS_POSTERS=', '{', '}') + ')');
+var COMING_SOON = eval('(' + extractLiteral(src, 'var COMING_SOON=', '[', ']') + ')');
+/* Release day for a catalog title that has a dated Coming Soon row with the
+   same title and year (the site's own identity rule). api/f.js compares it to
+   the request date, so a share page never asks for a verdict before release. */
+function releaseDate(f) {
+  var t = (f.title || '').toLowerCase();
+  for (var i = 0; i < COMING_SOON.length; i++) {
+    var c = COMING_SOON[i];
+    if (c && c.date && (c.title || '').toLowerCase() === t && c.date.slice(0, 4) === String(f.year)) return c.date;
+  }
+  return null;
+}
 
 var out = {};
 try { out = JSON.parse(fs.readFileSync(path.join(root, 'api/films.json'), 'utf8')); } catch (e) {}
@@ -62,6 +74,8 @@ FILMS.forEach(function (f) {
      so exact tag overlap between two titles is rare enough that the row came
      back empty on most films. */
   if (f.genre) out[f.id].gn = f.genre; else delete out[f.id].gn;
+  var r = releaseDate(f);
+  if (r) out[f.id].r = r; else delete out[f.id].r;
 });
 
 fs.writeFileSync(path.join(root, 'api/films.json'), JSON.stringify(out));

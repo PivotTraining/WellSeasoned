@@ -101,6 +101,12 @@ export default async function handler(req, res) {
   const tScore = tTotal ? Math.round(((v.for_count || 0) / tTotal) * 100) : null;
   const kScore = kk && kk.k != null ? kk.k : null;
 
+  /* Not out yet: no verdict can be honest before release day, so the page
+     says when votes open instead of inviting one. r is the release day from
+     the catalog's Coming Soon row; a 2027 title with no row is treated the same. */
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = (f.r && f.r > today) || (!f.r && (+f.y || 0) > new Date().getFullYear());
+  const soonLabel = f.r ? new Date(f.r + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
   const kind = f.tv ? 'series' : 'film';
   const title = f.t + (f.y ? ' (' + f.y + ')' : '') + ' — Well Seasoned';
   /* Lead the meta description with the real verdict when we have one: it is
@@ -142,7 +148,9 @@ export default async function handler(req, res) {
       '<div class="info">' +
         '<h1>' + esc(f.t) + '</h1>' +
         '<p class="meta">' + (f.y || '') + (f.tv ? ' · Series' : ' · Film') + '</p>' +
-        '<div class="verdicts">' +
+        (soon
+          ? '<p class="meta">' + (soonLabel ? 'Comes out ' + esc(soonLabel) + '. ' : 'Not out yet. ') + 'Verdicts open on release day.</p>'
+          : '<div class="verdicts">' +
           verdictCard('The Kitchen', kScore,
             kScore != null
               ? (kk.critics + ' verified critic' + (kk.critics === 1 ? '' : 's'))
@@ -153,7 +161,7 @@ export default async function handler(req, res) {
               ? (tTotal + ' verdict' + (tTotal === 1 ? '' : 's') + ' from the room')
               : 'The community that bought the ticket',
             'Be the first to call it') +
-        '</div>' +
+        '</div>') +
         ((f.w && f.w.length) ? '<div class="chips">' +
           f.w.map((w) => '<span class="chip">' + esc(w === 'Rent' ? 'Rent or buy' : w) + '</span>').join('') +
           '</div>' : '') +
@@ -161,7 +169,8 @@ export default async function handler(req, res) {
     '</div>' +
     '<p class="syn">' + esc(f.d || '') + '</p>' +
     '<a class="cta" href="' + esc(hashUrl) + '">' +
-      (tScore == null ? 'Cast the first verdict on ' + esc(f.t) : 'Cast your verdict on ' + esc(f.t)) +
+      (soon ? 'See ' + esc(f.t) + ' on Well Seasoned'
+        : tScore == null ? 'Cast the first verdict on ' + esc(f.t) : 'Cast your verdict on ' + esc(f.t)) +
     ' →</a>' +
     (relRows.length
       ? '<section class="more"><h2>' + (relLike ? 'More like this' : 'More from the catalog') + '</h2>' +
