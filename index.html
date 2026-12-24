@@ -10294,7 +10294,9 @@ function paintDropped(){
   else out+=tv.map(function(x){
     var lab=anDayLabel(x.e.air_date);
     var when=lab?(x.e.premiere?'Premieres '+lab:'New episode '+lab):dropDateLabel(x.e.air_date);
-    var soon=(x.e.premiere&&x.e.air_date>isoToday())?(lab||dropDateLabel(x.e.air_date)):null;
+    /* Only a brand-new show is locked before its first episode. A returning
+       season keeps its votes open: the earlier seasons are already out. */
+    var soon=(x.e.premiere&&+x.e.season===1&&x.e.air_date>isoToday())?(lab||dropDateLabel(x.e.air_date)):null;
     return dropRowHTML(x.f,'S'+x.e.season+'E'+x.e.episode+' · '+when+
       ((x.f.where&&x.f.where[0])?' · '+x.f.where[0]:''),soon);
   }).join('');
