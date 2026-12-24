@@ -43,6 +43,16 @@ function releaseDate(f) {
     var c = COMING_SOON[i];
     if (c && c.date && (c.title || '').toLowerCase() === t && c.date.slice(0, 4) === String(f.year)) return c.date;
   }
+  /* Same fallback the site uses: a title that appears once in the catalog can
+     match a dated listing in another year (Clarissa: a 2026 film opening wide
+     in January 2027). */
+  var same = FILMS.filter(function (g) { return (g.title || '').toLowerCase() === t; }).length;
+  if (same === 1) {
+    for (var j = 0; j < COMING_SOON.length; j++) {
+      var d = COMING_SOON[j];
+      if (d && d.date && (d.title || '').toLowerCase() === t) return d.date;
+    }
+  }
   return null;
 }
 
