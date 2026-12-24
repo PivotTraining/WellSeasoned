@@ -2486,6 +2486,13 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
 .dr-n{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .dr-n.dr-none{font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:0;padding-top:8px}
 .dr-act{flex:none;display:flex;flex-direction:column;gap:8px;width:150px}
+.m-quickvote{display:none}
+@media (max-width:700px){
+  .m-quickvote{display:block;margin:14px 0 6px;padding:12px;border:1px solid var(--line-strong);border-radius:14px}
+  .m-quickvote .mqv-lab{display:block;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+  .m-quickvote .mqv-btns{display:flex;gap:8px}
+  .m-quickvote .vbtn{flex:1;min-height:46px}
+}
 .dr-soon{font-size:12.5px;line-height:1.35;color:var(--ink-2);border:1px dashed var(--line-strong);border-radius:10px;padding:8px 10px;text-align:center}
 .dr-act .qv{width:100%}
 @media(max-width:720px){
@@ -12482,6 +12489,13 @@ function renderFilm(id){
             '<div class="verdict-lg vl-overall" id="seasonBlock">'+seasoningVerdict(f)+'</div>'+
             splitFlagHTML(f)+
           '</div>')+
+      /* Phones only: the verdict buttons in The Table panel sit far below the
+         fold on a narrow screen, past the synopsis, tags and cast. This strip
+         puts the same two buttons right under the scores. Same castVote, so a
+         tap here is the same single vote; hidden above 700px. */
+      (soonC?'':'<div class="m-quickvote"><span class="mqv-lab">Seen it? Cast your verdict</span>'+
+        '<div class="mqv-btns"><button class="vbtn for'+(app.votes[f.id]==='for'?' on':'')+'" id="btnForM" onclick="castVote(\''+f.id+'\',\'for\')">It\u2019s Seasoned</button>'+
+        '<button class="vbtn against'+(app.votes[f.id]==='against'?' on':'')+'" id="btnAgainstM" onclick="castVote(\''+f.id+'\',\'against\')">Send It Back</button></div></div>')+
       '<div id="featQuoteBlock"></div>'+
       '<p class="film-syn">'+esc(f.syn)+'</p>'+
       '<div id="ageRatingWrap">'+ageRatingHTML(f)+'</div>'+
@@ -13876,6 +13890,7 @@ function castVote(id,side){
   if(prev===side){toast('You already picked '+(side==='for'?'seasoned':'sent back')+'.');return;}
   if(!applyVote(id,side)) return; track('vote',{film:id,side:side});
   byId('btnFor').classList.toggle('on',side==='for'); byId('btnAgainst').classList.toggle('on',side==='against');
+  if(byId('btnForM')){ byId('btnForM').classList.toggle('on',side==='for'); byId('btnAgainstM').classList.toggle('on',side==='against'); }
   cPrompt(id);
   if(side==='for'){ sprinkle(byId('btnFor')); sfx('for'); stampSeal(f); toast('Seasoned. Your vote counted.'); }
   else { var ba=byId('btnAgainst'); ba.classList.add('shake'); setTimeout(function(){ba.classList.remove('shake');},320); sfx('against'); toast('Sent it back. Your vote counted.'); }
