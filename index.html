@@ -11495,12 +11495,21 @@ function paintCatalogCount(){
    (reusing the Emmy carousel's .emmy-car-seg pattern) and prev/next arrows
    sit on top. Baked promo content so slide 0 shows regardless of DB state. */
 var LEAD_STORY={
-  slug:'filed-under-race-not-christmas',
-  eyebrow:'The Balcony \u00b7 Ten Novembers',
-  title:'Filed Under Race, Not Christmas',
-  dek:'In 2013 a Christmas movie with a Black cast came within eight million dollars of Thor, and the headline the next morning called it race-themed. Ten Novembers have passed since the last one opened in a theater.',
-  image:'/word/filed-under-race-not-christmas.jpg'
+  slug:'no-theater-would-show-it',
+  eyebrow:'The Balcony \u00b7 Born January 2, 1884',
+  title:'No Theater Would Show It',
+  dek:'Oscar Micheaux was born on January 2, 1884. His film Within Our Gates was held up by censors, turned away by theaters and then lost for decades, until somebody took a closer look at a Spanish print in Madrid.',
+  image:'/word/no-theater-would-show-it.jpg'
 };
+/* The values above are only the first paint. The newest piece in balcony/ takes
+   the slide over once it loads, so a new article leads without an edit here. */
+function refreshLeadStory(){
+  repoArticles(function(l){
+    var a=l[0]; if(!a||a.slug===LEAD_STORY.slug) return;
+    LEAD_STORY={slug:a.slug,eyebrow:a.eyebrow||'The Balcony',title:a.title,dek:a.dek,image:a.hero_image};
+    paintLeadStory();
+  });
+}
 var _leadSlides=[], _leadIdx=0, _leadTimer=null;
 var LEAD_ROT_MS=6500;
 function leadSlides(){
@@ -12204,6 +12213,7 @@ function renderHome(){
     if(list.length){ g.innerHTML=list.slice(0,3).map(articleCard).join(''); s.style.display=''; }
     else s.style.display='none';
   });
+  refreshLeadStory();
   loadAiringNow();
   paintPerfectTen(); loadPerfectTen();
   loadCulTalk();
@@ -15668,14 +15678,32 @@ var ARTICLES=null, _articleBySlug={}, _articlesMagazineCols=true;
    PostgREST 400s on an unknown column. Try the full select first; if that
    fails, fall back to the original column list so existing pieces never
    disappear from The Word just because the migration hasn't landed. */
+/* Pieces that ship with the repo: one Markdown file each in balcony/, built
+   into data/balcony.json by scripts/build-balcony.cjs. They sit beside the
+   database rows, newest first. Same slug in both: the database row wins, so an
+   edit made in the app is never overwritten by the file. */
+var _repoArticles=null;
+function repoArticles(cb){
+  if(_repoArticles){ cb(_repoArticles); return; }
+  fetch('/data/balcony.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():[]; })
+    .then(function(l){ _repoArticles=Array.isArray(l)?l:[]; }).catch(function(){ _repoArticles=[]; })
+    .then(function(){ cb(_repoArticles); });
+}
+function mergeRepoArticles(rows,extra){
+  var have={}; rows.forEach(function(a){ have[a.slug]=1; });
+  return rows.concat(extra.filter(function(a){ return !have[a.slug]; }))
+    .sort(function(a,b){ return Date.parse(b.created_at)-Date.parse(a.created_at); });
+}
 function loadArticles(cb){
   if(!sbConfigured()){ if(cb)cb([]); return; }
   var full='slug,title,dek,author,film_slug,hero_image,hero_pos,kind,video_url,subject,created_at';
   var basic='slug,title,dek,author,film_slug,hero_image,hero_pos,created_at';
   function finish(rows){
-    ARTICLES=Array.isArray(rows)?rows:[];
-    ARTICLES.forEach(function(a){ if(!a.kind)a.kind='article'; if(!_articleBySlug[a.slug]) _articleBySlug[a.slug]=a; });
-    if(cb)cb(ARTICLES);
+    repoArticles(function(extra){
+      ARTICLES=mergeRepoArticles(Array.isArray(rows)?rows:[], extra);
+      ARTICLES.forEach(function(a){ if(!a.kind)a.kind='article'; if(!_articleBySlug[a.slug]) _articleBySlug[a.slug]=a; });
+      if(cb)cb(ARTICLES);
+    });
   }
   fetch(SUPABASE_URL+'/rest/v1/articles?published=eq.true&select='+full+'&order=created_at.desc&limit=50',{headers:sbHeaders()})
     .then(function(r){ if(!r.ok){ _articlesMagazineCols=false; return fetch(SUPABASE_URL+'/rest/v1/articles?published=eq.true&select='+basic+'&order=created_at.desc&limit=50',{headers:sbHeaders()}).then(function(r2){return r2.json();}); } return r.json(); })
@@ -15986,9 +16014,18 @@ function _articleFetch(qs, cb){
     })
     .then(function(rows){
       if(Array.isArray(rows)) rows.forEach(function(a){ if(!a.kind) a.kind='article'; });
-      cb(rows);
+      fromRepo(rows);
     })
-    .catch(function(){ cb(null); });
+    .catch(function(){ fromRepo(null); });
+  /* No database row for this slug: it may be a piece that ships with the repo. */
+  function fromRepo(rows){
+    var m=/^slug=eq\.([^&]+)/.exec(qs);
+    if(!m||(Array.isArray(rows)&&rows.length)){ cb(rows); return; }
+    repoArticles(function(l){
+      var hit=l.filter(function(a){ return a.slug===decodeURIComponent(m[1]); });
+      cb(hit.length?hit:rows);
+    });
+  }
 }
 function renderRead(slug){
   var el=byId('readContent');

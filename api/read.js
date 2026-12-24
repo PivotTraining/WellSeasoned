@@ -11,6 +11,7 @@
 // link, breadcrumbs, and a clear "Read on Well Seasoned" CTA into the full
 // app instead of a zero-friction bounce.
 import { SITE, esc as _esc, shell, crumbs, crumbLd } from './_shell.js';
+import repoArticles from '../data/balcony.json' with { type: 'json' };
 
 const SUPABASE_URL = 'https://iherwgeuxwpapjreoofq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Owy8s8-j6LzxYhDmpCo53w_7ehrsGuh';
@@ -20,18 +21,29 @@ function esc(s) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// Minimal markdown-ish → HTML for the crawlable page — doesn't need the
-// client's full mdToHtml (pull-quotes, links, etc.), just real readable text
-// so search engines see the actual essay, not a stub.
+// The same small markdown the app's mdToHtml reads (headings, bold, italic,
+// links, lists, pull quotes), so this page shows an article the way it was
+// written instead of printing the ## and * marks.
+function inline(s) {
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+}
 function bodyToHtml(body) {
   var blocks = String(body || '').split(/\n\s*\n/);
   return blocks.map(function (b) {
     b = b.trim();
     if (!b) return '';
     if (b.slice(0, 2) === '> ') {
-      return '<blockquote>' + esc(b.slice(2)) + '</blockquote>';
+      return '<blockquote>' + inline(b.replace(/^>\s?/gm, '').replace(/\n/g, ' ')) + '</blockquote>';
     }
-    return '<p>' + esc(b).replace(/\n/g, '<br>') + '</p>';
+    if (/^##\s/.test(b)) return '<h2>' + inline(b.replace(/^##\s+/, '')) + '</h2>';
+    if (/^###\s/.test(b)) return '<h3>' + inline(b.replace(/^###\s+/, '')) + '</h3>';
+    if (/^[-*]\s+/.test(b)) {
+      return '<ul>' + b.split('\n').map(function (l) { return '<li>' + inline(l.replace(/^\s*[-*]\s+/, '')) + '</li>'; }).join('') + '</ul>';
+    }
+    return '<p>' + inline(b).replace(/\n/g, '<br>') + '</p>';
   }).join('');
 }
 
@@ -51,6 +63,17 @@ export default async function handler(req, res) {
     );
     if (r.ok) { const rows = await r.json(); a = Array.isArray(rows) && rows[0]; }
   } catch (e) { /* fall through to generic redirect below */ }
+
+  /* No database row: it may be a piece that ships with the repo. Its art path
+     is relative, so point it at the host that served this page; a preview
+     deployment then shows its own art. */
+  if (!a) {
+    const r = repoArticles.find((x) => x.slug === slug);
+    if (r) {
+      const host = (req.headers && req.headers.host) || 'itswellseasoned.com';
+      a = Object.assign({}, r, { hero_image: r.hero_image && r.hero_image[0] === '/' ? 'https://' + host + r.hero_image : r.hero_image });
+    }
+  }
 
   const hashUrl = site + '/#/read/' + encodeURIComponent(slug);
   if (!a) { res.writeHead(302, { Location: hashUrl }); return res.end(); }
@@ -101,6 +124,8 @@ export default async function handler(req, res) {
     '.dek{font-size:17px;line-height:1.55;color:rgba(246,236,215,.8);margin:0 0 12px;max-width:60ch}' +
     '.byline{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,236,215,.55);margin-bottom:24px}' +
     '.copy p{font-size:17.5px;line-height:1.72;color:rgba(246,236,215,.92);margin:0 0 19px}' +
+    '.copy h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:34px 0 14px;color:var(--on-dark)}' +
+    '.copy h3{font-size:19px;margin:26px 0 10px;color:var(--on-dark)}' +
     '.copy blockquote{font-family:var(--serif);font-size:25px;line-height:1.28;margin:28px 0;padding-left:18px;border-left:3px solid var(--paprika);color:var(--on-dark)}' +
     '.cta{box-shadow:none}';
 
