@@ -5447,3 +5447,23 @@ whole problem.
 - Verified: `scripts/verify.cjs` PASS (16 routes × desktop/mobile, 1,335 films,
   0 dupes, 0 overflow, 0 errors) plus the before/after surface measurements in
   the table above.
+
+## New Year theme — Dec 27 through MLK Day (2026-12-27)
+Owner: "When do we rid of the Christmas theme and transition to new years?
+Theme it out for movies on hope, promise, new year, inspiration."
+- **`newYearOn()`** starts Dec 27, the day after `holidayPhase()` ends, and stops
+  the night of MLK Day (`mlkDay()`, third Monday of January). No takedown.
+  `seasonPhase()` drives `body[data-season]`; snow stays tied to `holidayPhase()`.
+- **The band** (`newYearBandHTML`, `.ny`) sits above the Tonight's Plate
+  spotlight. Its four buttons are ordinary `TP.moods` entries flagged `ny`, so
+  they re-pick the spotlight and rail and are left out of the mood tiles. From
+  the Friday before MLK Day, Promise leads and the heading changes.
+- **`NEW_YEAR`** holds the ids plus one plain line each on why it is there.
+  Unreleased titles are dropped by `notOutYet()` until their day.
+- **`homeAuto(f)`** = `homeOurs(f)` minus Christmas titles (`isXmasTitle`) while
+  the Christmas phase is off. Use it for any home shelf that fills itself.
+  Browse, search and film pages are untouched. In `weekBallot()` the filter runs
+  AFTER the draw so the rotation strides hold.
+- Season's Ten: two Christmas titles swapped out; `p10Listed()` drops tallies
+  for retired titles and frees their slot.
+- `where` corrected on six featured titles against JustWatch US.

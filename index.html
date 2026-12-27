@@ -2735,6 +2735,37 @@ body[data-view="word"] .wire-link,body[data-view="word"] .wire-all{color:var(--g
     background:rgba(12,24,18,.86);color:#F6ECD7;border:1px solid rgba(246,236,215,.26)}
   .snow-toggle:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
   body[data-season] .snow-toggle{display:inline-flex}
+  /* ---- New Year (Dec 27 through MLK Day, see newYearOn()) ----
+     Same string of lights, gold and ivory only, each bulb with a dark rim so it
+     still reads where it hangs over the gold ticker. No snow. */
+  body[data-season="newyear"] .topnav::after{background-image:
+      radial-gradient(circle 5px at 10px 9px,#FFF6DC 66%,#1D0F07 72% 96%,transparent 100%),
+      radial-gradient(circle 5px at 30px 10px,#F4B733 66%,#1D0F07 72% 96%,transparent 100%),
+      radial-gradient(circle 5px at 50px 9px,#FFF6DC 66%,#1D0F07 72% 96%,transparent 100%),
+      linear-gradient(#5E3E04,#5E3E04)}
+  body[data-season="newyear"] .eyebrow::before{background:linear-gradient(90deg,#F4B733,#FFF6DC,#F4B733)}
+  body[data-season="newyear"] .snow-toggle{display:none}
+  .ny{position:relative;overflow:hidden;background:
+      radial-gradient(circle at 14% 0%,rgba(244,183,51,.26),transparent 46%),
+      radial-gradient(circle at 92% 110%,rgba(190,59,24,.24),transparent 48%),
+      #1A0C04}
+  .ny-in{max-width:1180px;margin:0 auto;box-sizing:border-box;padding:30px 22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 40px;align-items:center}
+  .ny-yr{font-family:var(--display);font-weight:800;font-size:clamp(96px,15vw,196px);line-height:.8;letter-spacing:-.06em;padding-right:.06em;
+    background:linear-gradient(180deg,#FFF1C9,#F4B733 52%,#B9770A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ny-h{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.6vw,44px);line-height:1;letter-spacing:-.03em;margin:0 0 8px;color:#fff}
+  .ny-p{margin:0 0 16px;font-size:16px;line-height:1.45;color:rgba(246,236,215,.84);max-width:56ch}
+  .ny-tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .ny-tabs button{font:800 15px/1 var(--sans,Inter,sans-serif);padding:13px 17px;border-radius:999px;border:1px solid rgba(244,183,51,.55);background:transparent;color:#FFE1A8;cursor:pointer;min-height:44px}
+  .ny-tabs button:hover{background:rgba(244,183,51,.14)}
+  .ny-tabs button.on{background:var(--gold-soft);border-color:var(--gold-soft);color:#211505}
+  .tp-why{font-size:17px;line-height:1.4;font-weight:600;color:#FFE1A8;margin:-8px 0 20px;max-width:48ch}
+  @media(max-width:760px){
+    .ny-in{grid-template-columns:minmax(0,1fr);padding:24px 16px 20px;gap:12px}
+    .ny-yr{font-size:min(34vw,150px)}
+    .ny-p{font-size:15px}
+    .ny-tabs{display:grid;grid-template-columns:1fr 1fr}
+    .ny-tabs button{padding:13px 8px}
+  }
   body[data-view="kids"] .snow-toggle{left:auto;right:18px}   /* the Kids Key dock owns bottom-left */
   @media(prefers-reduced-motion:reduce){ .topnav::after{animation:none;opacity:.92} }
   @media(max-width:640px){ .snow-toggle{bottom:calc(var(--tab-h) + 14px);font-size:10px;padding:6px 9px} }
@@ -3635,7 +3666,7 @@ var FILMS=[
    reviews:[{c:'Renata Boyd',v:true,o:'The Table Desk',s:91,q:'A studio tentpole that actually believes in the world it built. Killmonger is the best villain the genre has produced.'},
      {c:'Amara Okafor',v:true,o:'Continental Frame',s:89,q:'Wakanda is imagined with a specificity that most franchises never bother to earn.'}]},
   {id:'selma',title:'Selma',year:2014,rt:'2h 8m',genre:'Drama',k:93,t:90,grad:'linear-gradient(160deg,#4a2a12,#1a0f06)',
-   moods:['Intense','Contemplative'],era:'2010s',where:['Prime','Rent'],
+   moods:['Intense','Contemplative'],era:'2010s',where:['Paramount+','Rent'],
    syn:'Dr. King and the movement stake everything on a march from Selma to Montgomery, forcing a reckoning that would help deliver the Voting Rights Act of 1965.',
    tags:['Civil rights','DuVernay','True history'],votes:{for:0,against:0},
    reviews:[{c:'Imani Clarke',v:true,o:'The Marrow',s:94,q:'DuVernay refuses the great-man myth. She shoots the movement as labor, strategy, and cost.'}]},
@@ -4321,7 +4352,7 @@ var FILMS=[
    tags:["Drama"],votes:{for:0,against:0},reviews:[]},
   {id:"the-boy-who-harnessed-the-wind-2019",title:"The Boy Who Harnessed the Wind",year:2019,rt:"1h 53m",genre:"Drama",k:null,t:null,scope:"ours",type:"movie",grad:"linear-gradient(160deg,#6b1d1d,#200808)",
    backdrop:"https://image.tmdb.org/t/p/w1280/lB8mrGjgOxVuiGzBNbHfUrFw02d.jpg",
-   dir:"Chiwetel Ejiofor",cast:["Maxwell Simba","Chiwetel Ejiofor","Aïssa Maïga","Lily Banda","Joseph Marcell","Lemogang Tsipa"],moods:['Contemplative'],era:"2010s",where:["Rent"],
+   dir:"Chiwetel Ejiofor",cast:["Maxwell Simba","Chiwetel Ejiofor","Aïssa Maïga","Lily Banda","Joseph Marcell","Lemogang Tsipa"],moods:['Contemplative'],era:"2010s",where:["Netflix"],
    syn:"Against all the odds, a thirteen year old boy in Malawi invents an unconventional way to save his family and village from famine.",
    tags:["Drama","History"],votes:{for:0,against:0},reviews:[]},
   {id:"little-2019",title:"Little",year:2019,rt:"1h 48m",genre:"Comedy",k:null,t:null,scope:"ours",type:"movie",grad:"linear-gradient(160deg,#7a1414,#280808)",
@@ -4706,7 +4737,7 @@ var FILMS=[
    tags:["Drama","Comedy"],votes:{for:0,against:0},reviews:[]},
   {id:"ruth-and-boaz-2025",title:"Ruth & Boaz",year:2025,rt:"1h 33m",genre:"Romance",k:null,t:null,scope:"ours",type:"movie",grad:"linear-gradient(160deg,#8a5a1a,#2a1808)",
    backdrop:"https://image.tmdb.org/t/p/w1280/m2e8GUES92IaXRCLxWElJnlZ34w.jpg",
-   dir:"Alanna Brown",cast:["Serayah","Tyler Lepley","Phylicia Rashād","Walnette Marie Santiago","Nijah Brenea","James Lee Thomas"],moods:['Uplifting'],era:"2020s",where:["Rent"],
+   dir:"Alanna Brown",cast:["Serayah","Tyler Lepley","Phylicia Rashād","Walnette Marie Santiago","Nijah Brenea","James Lee Thomas"],moods:['Uplifting'],era:"2020s",where:["Netflix"],
    syn:"A talented singer leaves the Atlanta music scene and starts over in small-town Tennessee, where she finds love and new purpose but can't escape the past.",
    tags:["Romance","Drama","Music"],votes:{for:0,against:0},reviews:[]},
   {id:"sneaks-2025",title:"Sneaks",year:2025,rt:"1h 33m",genre:"Family",k:null,t:null,scope:"ours",type:"movie",grad:"linear-gradient(160deg,#b0468a,#2a0f24)",
@@ -5544,7 +5575,7 @@ var FILMS=[
    tags:['Drama','Music','History'],votes:{for:0,against:0},reviews:[]},
   {id:'hidden-figures',title:'Hidden Figures',year:2016,rt:'2h 07m',genre:'Drama',k:null,t:null,scope:'ours',type:'movie',grad:'linear-gradient(160deg,#12507a,#061a2a)',
    backdrop:'https://image.tmdb.org/t/p/w1280/rfkIeCaIHhN3K5wjJJqKmfUjYp8.jpg',
-   dir:'Theodore Melfi',cast:['Taraji P. Henson','Octavia Spencer','Janelle Monáe','Kevin Costner','Kirsten Dunst','Jim Parsons'],moods:['Uplifting'],era:'2010s',where:['Disney+','Rent'],
+   dir:'Theodore Melfi',cast:['Taraji P. Henson','Octavia Spencer','Janelle Monáe','Kevin Costner','Kirsten Dunst','Jim Parsons'],moods:['Uplifting'],era:'2010s',where:['Rent'],
    syn:'The untold story of Katherine Johnson, Dorothy Vaughan, and Mary Jackson — the brilliant Black women mathematicians at NASA whose calculations helped launch John Glenn into orbit, crossing every gender and race line to do it.',
    tags:['Drama','History','NASA','Family'],votes:{for:0,against:0},reviews:[]},
   {id:'his-and-hers',title:'His & Hers',year:2026,rt:'1 season',genre:'Crime',k:null,t:null,scope:'ours',type:'tv',grad:'linear-gradient(160deg,#1c3a5a,#08131c)',
@@ -6059,7 +6090,7 @@ var FILMS=[
    tags:['Sports'],votes:{for:0,against:0},reviews:[]},
   {id:'king-richard',title:'King Richard',year:2021,rt:'2h 24m',genre:'Drama',k:null,t:null,scope:'ours',type:'movie',grad:'linear-gradient(160deg,#231a4d,#0b0820)',
    backdrop:'https://image.tmdb.org/t/p/w1280/ljCKYCSRMNyZNyke5Lc1I8nW5b2.jpg',
-   dir:'Reinaldo Marcus Green',cast:['Will Smith','Aunjanue Ellis-Taylor','Saniyya Sidney','Demi Singleton','Jon Bernthal'],moods:['Uplifting'],era:'2020s',where:['Max'],
+   dir:'Reinaldo Marcus Green',cast:['Will Smith','Aunjanue Ellis-Taylor','Saniyya Sidney','Demi Singleton','Jon Bernthal'],moods:['Uplifting'],era:'2020s',where:['Rent'],
    syn:'The story of how Richard Williams served as a coach to his daughters Venus and Serena, who will soon become two of the most legendary tennis players in history.',
    tags:['Sports'],votes:{for:0,against:0},reviews:[]},
   {id:'ali',title:'Ali',year:2001,rt:'2h 37m',genre:'Drama',k:null,t:null,scope:'ours',type:'movie',grad:'linear-gradient(160deg,#6a1810,#200705)',
@@ -7217,7 +7248,7 @@ var FILMS=[
   {"id":"glory-road","title":"Glory Road","year":2006,"rt":"1h 58m","genre":"Drama","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#8a6d2a,#2e2109)","dir":"James Gartner","cast":["Josh Lucas","Derek Luke","Jon Voight","Austin Nichols"],"moods":["Contemplative"],"era":"2000s","where":["Disney+","Rent"],"syn":"In 1966, Texas Western coach Don Haskins led the first all-black starting line-up for a college basketball team to the NCAA national championship.","tags":["Drama","History","Family"],"votes":{"for":0,"against":0},"reviews":[]},
   {"id":"atl","title":"ATL","year":2006,"rt":"1h 47m","genre":"Drama","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#3a2a6a,#120e26)","dir":"Chris Robinson","cast":["T.I.","Lauren London","Evan Ross","Lonette McKee"],"moods":["Contemplative","Playful"],"era":"2000s","where":["Starz","Rent"],"syn":"As four friends prepare for life after high school, different challenges bring about turning points in each of their lives. The dramas unfold and resolve at their local rollerskating rink, Cascade.","tags":["Drama","Comedy","Crime"],"votes":{"for":0,"against":0},"reviews":[]},
   {"id":"idlewild","title":"Idlewild","year":2006,"rt":"2h 1m","genre":"Crime","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#6a3d8f,#211031)","dir":"Bryan Barber","cast":["André 3000","Big Boi","Paula Patton","Terrence Howard"],"moods":["Intense","Contemplative"],"era":"2000s","where":["Rent"],"syn":"A reticent piano player Percival, along with Rooster, his flamboyant lead performer and manager, struggle to keep their speakeasy, in the Prohibition-era South, out of the hands of gangsters who want to take it over.","tags":["Crime","Drama","Music"],"votes":{"for":0,"against":0},"reviews":[]},
-  {"id":"last-holiday","title":"Last Holiday","year":2006,"rt":"1h 52m","genre":"Adventure","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#2f6b4e,#0c2419)","dir":"Wayne Wang","cast":["Queen Latifah","LL Cool J","Timothy Hutton","Giancarlo Esposito"],"moods":["Playful","Contemplative"],"era":"2000s","where":["Rent"],"syn":"The discovery that she has a terminal illness prompts introverted department store saleswoman Georgia Byrd to reflect on what she realizes has been an overly cautious life. With weeks to live, she withdraws her life savings, sel","tags":["Adventure","Comedy","Drama"],"votes":{"for":0,"against":0},"reviews":[]},
+  {"id":"last-holiday","title":"Last Holiday","year":2006,"rt":"1h 52m","genre":"Adventure","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#2f6b4e,#0c2419)","dir":"Wayne Wang","cast":["Queen Latifah","LL Cool J","Timothy Hutton","Giancarlo Esposito"],"moods":["Playful","Contemplative"],"era":"2000s","where":["Paramount+","Peacock","Prime","Rent"],"syn":"The discovery that she has a terminal illness prompts introverted department store saleswoman Georgia Byrd to reflect on what she realizes has been an overly cautious life. With weeks to live, she withdraws her life savings, sel","tags":["Adventure","Comedy","Drama"],"votes":{"for":0,"against":0},"reviews":[]},
   {"id":"dreamgirls","title":"Dreamgirls","year":2006,"rt":"2h 10m","genre":"Drama","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#231a4d,#0b0820)","dir":"Bill Condon","cast":["Jamie Foxx","Beyoncé","Eddie Murphy","Danny Glover"],"moods":["Contemplative","Playful"],"era":"2000s","where":["Rent"],"syn":"A trio of female soul singers cross over to the pop charts in the early 1960s, facing their own personal struggles along the way.","tags":["Drama","Music"],"votes":{"for":0,"against":0},"reviews":[]},
   {"id":"the-pursuit-of-happyness","title":"The Pursuit of Happyness","year":2006,"rt":"1h 57m","genre":"Drama","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#12507a,#061a2a)","dir":"Gabriele Muccino","cast":["Will Smith","Jaden Smith","Thandiwe Newton","Brian Howe"],"moods":["Contemplative"],"era":"2000s","where":["Rent"],"syn":"A struggling salesman takes custody of his son as he's poised to begin a life-changing professional career.","tags":["Drama","Family"],"votes":{"for":0,"against":0},"reviews":[]},
   {"id":"stomp-the-yard","title":"Stomp the Yard","year":2007,"rt":"1h 54m","genre":"Drama","k":null,"t":null,"scope":"ours","type":"movie","grad":"linear-gradient(160deg,#7a2e14,#2a0f06)","dir":"Sylvain White","cast":["Columbus Short","Meagan Good","Ne-Yo","Darrin Henson"],"moods":["Contemplative","Playful"],"era":"2000s","where":["Rent"],"syn":"After the death of his younger brother, a troubled 19-year-old street dancer from Los Angeles is able to bypass juvenile hall by enrolling in the historically black, Truth University in Atlanta, Georgia. But his efforts to get a","tags":["Drama","Music"],"votes":{"for":0,"against":0},"reviews":[]},
@@ -9558,7 +9589,9 @@ function weekBallot(){
   /* Trim BEFORE the shuffle. Shuffling first and slicing after would make the
      cut random, which silently defeats the priority order above — a contested
      tie could be dropped while a back-catalogue filler survived. */
-  return seededShuffle(pick.slice(0,12),(HOME_SEED+5)>>>0);   // display order only
+  /* Christmas titles drop out after the draw, not before it, so the rotation
+     windows above keep their stride. paintWeekTable() refills the gap. */
+  return seededShuffle(pick.slice(0,12),(HOME_SEED+5)>>>0).filter(function(id){ return homeAuto(find(id)); });   // display order only
 }
 function paintWeekTable(){
   var el=byId('weekTable'); if(!el)return;
@@ -9574,7 +9607,7 @@ function paintWeekTable(){
   var lead=voteBarPick();
   var ids=full.filter(function(id){ return !lead||id!==lead.id; });
   if(lead && ids.length<12){
-    function ok(f){ return f&&!f.noart&&homeOurs(f)&&!upcomingSoonEntry(f); }
+    function ok(f){ return f&&!f.noart&&homeAuto(f)&&!upcomingSoonEntry(f); }
     var pad=seededShuffle(FILMS.filter(ok).map(function(f){return f.id;}),(HOME_SEED+11)>>>0);
     for(var i=0;i<pad.length&&ids.length<12;i++){ if(ids.indexOf(pad[i])<0 && pad[i]!==lead.id) ids.push(pad[i]); }
   }
@@ -10087,7 +10120,7 @@ function nativeSlateShare(){
    the button is never dead. Reuses the slate's canvas helpers wholesale. */
 var _p10Canvas=null;
 function p10ShareState(){
-  var mine=p10Mine().map(find).filter(Boolean);
+  var mine=p10Mine().filter(p10Listed).map(find).filter(Boolean);
   if(mine.length) return {mode:'mine',films:mine};
   var c=p10Counts(), rows=[];
   PERFECT_TEN.forEach(function(o){ var f=find(o.id); if(f) rows.push({f:f,n:c.byFilm[o.id]||0}); });
@@ -10110,7 +10143,7 @@ function buildPerfectTenCard(done){
     ctx.fillText(st.mode==='mine'?'Watching these first.':'The room’s answer.', 78, 196);
     ctx.fillStyle='rgba(244,236,216,.78)'; ctx.font='600 25px Inter, system-ui, sans-serif';
     var sub = st.mode==='mine'
-      ? 'Out now or landing before Christmas.'
+      ? 'All out now.'
       : (st.total? st.total+' picks cast so far.' : 'Ten titles. Two picks. One question.');
     ctx.fillText(scClip(ctx,sub,W-156), 78, 244);
     ctx.fillStyle='rgba(244,236,216,.62)'; ctx.font='600 25px Inter, system-ui, sans-serif';
@@ -11783,6 +11816,99 @@ var HOLIDAY_COPY={
     cta:'Browse holiday titles →', bulbs:['#1C6B41','#E49B0B','#A8231B','#2E8B57','#F4B733','#A8231B','#1C6B41']
   }
 };
+/* ============ NEW YEAR: DEC 27 THROUGH MLK DAY ============
+   Picks up the day the Christmas phase ends and retires itself the night of
+   Martin Luther King Jr. Day (third Monday of January), so it needs no takedown
+   and comes back every year. From the Friday before the holiday the Promise
+   group leads. Every id goes through find(), and a title that has not come out
+   yet stays off until its release day (Stevie Wonder & A Dream, Jan 11 2027). */
+function mlkDay(y){ var j=new Date(y,0,1); return new Date(y,0,1+((8-j.getDay())%7)+14); }
+function newYearOn(){
+  var n=new Date();
+  if(n.getMonth()===11) return n.getDate()>=27;
+  if(n.getMonth()!==0) return false;
+  var m=mlkDay(n.getFullYear());
+  return n<new Date(m.getFullYear(),0,m.getDate()+1);
+}
+function mlkWeekend(){
+  var n=new Date(), m=mlkDay(n.getFullYear());
+  return n>=new Date(m.getFullYear(),0,m.getDate()-3) && n<new Date(m.getFullYear(),0,m.getDate()+1);
+}
+function newYearNumber(){ var n=new Date(); return n.getFullYear()+(n.getMonth()===11?1:0); }
+function seasonPhase(){ return holidayPhase()||(newYearOn()?'newyear':null); }
+/* [id, one plain line on why it is here]. Lines state what happens in the film,
+   checked against the synopsis or a published source. No opinions, no scores. */
+var NEW_YEAR=[
+  {k:'hope',label:'Hope',list:[
+    ['queen-of-katwe','A girl from Katwe, Uganda finds chess and gets good enough to change her family’s life.'],
+    ['color-book-2024','A father and his son cross Metro Atlanta to get to their first baseball game together.'],
+    ['the-boy-who-harnessed-the-wind-2019','A 13-year-old in Malawi builds a windmill to save his village from famine.'],
+    ['daughters-2','Four girls get ready for a dance with their fathers, who are in jail in Washington, D.C.'],
+    ['akeelah-and-the-bee','An 11-year-old from South Los Angeles makes a run at the national spelling bee.'],
+    ['the-pursuit-of-happyness','A father with nowhere to live takes an unpaid internship and keeps his son with him.']]},
+  {k:'promise',label:'Promise',list:[
+    ['selma','Dr. King and the march that helped win the Voting Rights Act of 1965.'],
+    ['14th-2026','Ava DuVernay on the amendment that promised citizenship and equal protection.'],
+    ['stevie-wonder-and-a-dream-2027','How Stevie Wonder helped win a national holiday for Dr. King.'],
+    ['john-lewis-good-trouble','The congressman’s decades of work for voting rights, told while he was still at it.'],
+    ['harriet','Harriet Tubman gets free, then goes back for everybody else.'],
+    ['a-raisin-in-the-sun','The Younger family fights over what a better life should cost, and who gets to decide.']]},
+  {k:'start',label:'New starts',list:[
+    ['waiting-to-exhale','It starts on New Year’s Eve and ends on New Year’s Eve, one year later.'],
+    ['last-holiday','Queen Latifah spends her savings on the trip she kept putting off, New Year’s Eve included.'],
+    ['how-stella-got-her-groove-','A quick trip to Jamaica gets Stella to rethink how she has been living.'],
+    ['the-forty-year-old-version','A New York playwright close to 40 starts over as a rapper.'],
+    ['survival-of-the-thickest','Newly single, Mavis rebuilds her life from the ground up. Three seasons.'],
+    ['ruth-and-boaz-2025','A singer leaves the Atlanta music scene and starts over in small-town Tennessee.']]},
+  {k:'inspire',label:'Inspiration',list:[
+    ['hidden-figures','Three Black women whose math helped NASA put John Glenn in orbit.'],
+    ['the-six-triple-eight','The all-Black women’s Army battalion that cleared 17 million pieces of backed-up mail.'],
+    ['the-fire-inside','Claressa Shields goes from Flint, Michigan to Olympic boxing gold.'],
+    ['king-richard','Richard Williams coaches Venus and Serena before anybody knew their names.'],
+    ['simone-biles-rising','Simone Biles steps back in Tokyo, then comes back for Paris.'],
+    ['sister-act-2-back-in-the-h','Whoopi Goldberg gets a class full of students who don’t want to be there to sing.']]}
+];
+function newYearGroups(){
+  var g=NEW_YEAR.map(function(x){
+    return {k:x.k,label:x.label,list:x.list.map(function(r){ return find(r[0]); }).filter(function(f){ return tpOk(f)&&!notOutYet(f); })};
+  }).filter(function(x){ return x.list.length; });
+  if(mlkWeekend()) g.sort(function(a,b){ return (b.k==='promise')-(a.k==='promise'); });
+  return g;
+}
+function newYearWhy(id){
+  for(var i=0;i<NEW_YEAR.length;i++) for(var j=0;j<NEW_YEAR[i].list.length;j++)
+    if(NEW_YEAR[i].list[j][0]===id) return NEW_YEAR[i].list[j][1];
+  return '';
+}
+/* The band above the spotlight. Its four buttons re-pick the spotlight and the
+   rail below, the same way the mood tiles do. */
+function newYearBandHTML(){
+  if(holidayPhase()||!newYearOn()) return '';
+  var mlk=mlkWeekend(), g=newYearGroups(); if(!g.length) return '';
+  return '<div class="ny" id="nyBand"><div class="ny-in"><div class="ny-yr" aria-hidden="true">'+newYearNumber()+'</div>'+
+    '<div><h2 class="ny-h">'+(mlk?'MLK Day weekend picks':'New Year picks')+'</h2>'+
+    '<p class="ny-p">'+(mlk
+      ?'Start with Promise, the films about what Dr. King and others fought for. Hope, new starts and inspiration are here too.'
+      :'Black films and shows about hope, promise, new starts and inspiration. Pick one to see what to watch.')+'</p>'+
+    '<div class="ny-tabs" id="nyTabs"></div></div></div></div>';
+}
+function newYearTabs(){
+  var el=byId('nyTabs'); if(!el) return;
+  el.innerHTML=newYearGroups().map(function(x){
+    var on=TP.mood==='ny-'+x.k;
+    return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="tpSetMood(\'ny-'+x.k+'\')">'+esc(x.label)+'</button>';
+  }).join('');
+}
+/* Christmas titles stay in Browse, search and on their own pages all year. Out
+   of season they just stop turning up in the shelves the home page fills by
+   itself. Soul Food and Last Holiday sit on the Christmas shelf but are not
+   Christmas films, so they are never held back. */
+var XMAS_ONLY={'the-polar-express':1,'a-cnn-special-event-roy-wo':1};
+function isXmasTitle(f){
+  if(!f||f.id==='soul-food'||f.id==='last-holiday') return false;
+  return !!XMAS_ONLY[f.id]||HOLIDAY_YULE.indexOf(f.id)>=0||!!(f.tags&&f.tags.indexOf('Holiday')>=0)||/christmas/i.test(f.title);
+}
+function homeAuto(f){ return homeOurs(f)&&(!!holidayPhase()||!isXmasTitle(f)); }
 function paintHolidayTable(){
   var el=byId('holidayTable'); if(!el)return;
   var phase=holidayPhase();
@@ -11895,7 +12021,7 @@ document.addEventListener('visibilitychange',function(){
 });
 function refreshSeasonSkin(){
   if(!document.body) return;
-  var phase=holidayPhase();
+  var phase=seasonPhase();
   if(phase) document.body.setAttribute('data-season',phase);
   else document.body.removeAttribute('data-season');
   snowStart();   /* starts, stops or stays off depending on season + preference */
@@ -11919,8 +12045,9 @@ function tpHasSvc(f,s){
 function tpReduce(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches); }
 function tpIds(list){ var seen={},out=[]; list.forEach(function(f){ if(f&&!seen[f.id]){seen[f.id]=1;out.push(f);} }); return out; }
 function tpBuildMoods(){
-  var all=FILMS.filter(tpOk), m=[];
+  var all=FILMS.filter(function(f){ return tpOk(f)&&homeAuto(f); }), m=[];
   var ph=holidayPhase();
+  if(!ph&&newYearOn()) newYearGroups().forEach(function(x){ m.push({k:'ny-'+x.k,label:x.label,ny:true,list:x.list}); });
   if(ph){
     var hl=(ph==='harvest'?HOLIDAY_GATHERING:HOLIDAY_YULE).map(find).filter(tpOk);
     if(hl.length) m.push({k:'holiday',label:ph==='harvest'?'The Gathering':'Christmas',bg:'linear-gradient(140deg,#2E6B3F,#0F2E1A)',list:hl});
@@ -11956,6 +12083,7 @@ function paintTonight(){
     var n=FILMS.filter(homeOurs).length;
     el.innerHTML=tick+
       balconyStripHTML(BALCONY_NEWEST||LEAD_STORY)+
+      newYearBandHTML()+
       '<div id="tpSpot" class="tp-spot"></div>'+
       '<div class="tp-sec">'+
         '<h1 class="tp-h">What are we watching <em>tonight?</em></h1>'+
@@ -11988,7 +12116,9 @@ function tpPaintPlate(){
   var svcs=TP_SVCS.filter(function(s){ return md.list.some(function(f){ return tpHasSvc(f,s); }); });
   if(TP.svc!=='Any'&&svcs.indexOf(TP.svc)<0) TP.svc='Any';
   TP.pool=md.list.filter(function(f){ return tpHasSvc(f,TP.svc); });
-  byId('tpMoods').innerHTML=TP.moods.map(function(x){
+  newYearTabs();
+  /* the New Year groups have their own buttons in the band, so no tiles here */
+  byId('tpMoods').innerHTML=TP.moods.filter(function(x){ return !x.ny; }).map(function(x){
     var p=null; for(var i=0;i<x.list.length&&!p;i++) p=servePoster(x.list[i]);
     return '<button class="tp-mood'+(x.k===md.k?' on':'')+'" role="tab" aria-selected="'+(x.k===md.k)+'" style="background:'+x.bg+'" onclick="tpSetMood(\''+x.k+'\')">'+
       '<b>'+esc(x.label)+'</b><span>'+x.list.length+' titles</span>'+(p?'<img src="'+esc(p)+'" alt="" loading="lazy">':'')+'</button>';
@@ -12048,7 +12178,7 @@ function shareComparison(){
       .catch(function(e){ if(e.name!=='AbortError')copyShareLink('compare',url); });
   }else copyShareLink('compare',url);
 }
-function tpSpotList(){ return TP.pool.filter(function(f){ return servePoster(f); }).slice(0,5); }
+function tpSpotList(){ return TP.pool.filter(function(f){ return servePoster(f); }).slice(0,tpMood().ny?6:5); }
 function tpPaintSpot(){
   var el=byId('tpSpot'); if(!el) return;
   clearTimeout(TP.timer);
@@ -12069,9 +12199,10 @@ function tpPaintSpot(){
   el.innerHTML='<div class="tp-bg" style="'+tpBg(bd)+'"></div>'+
     '<div class="tp-in tp-swap">'+
       '<div>'+bars+
-        '<span class="tp-ey">Tonight’s plate · '+esc(md.label)+(TP.svc!=='Any'?' · '+esc(TP.svc):'')+'</span>'+
+        '<span class="tp-ey">'+(md.ny?'New Year picks':'Tonight’s plate')+' · '+esc(md.label)+(TP.svc!=='Any'?' · '+esc(TP.svc):'')+'</span>'+
         '<h2 class="tp-t">'+esc(f.title)+'</h2>'+
         '<div class="tp-meta">'+meta+'</div>'+
+        (md.ny&&newYearWhy(f.id)?'<p class="tp-why">'+esc(newYearWhy(f.id))+'</p>':'')+
         '<div class="tp-rings">'+
           '<div class="tp-ring">'+auraRing(f.k,tier(f.k),64,true)+'<small>The Kitchen<br>critics</small></div>'+
           '<div class="tp-ring">'+auraRing(ts,tier(ts),64,true)+'<small>The Table<br>'+(ts==null?'be the first':voteCountText(f))+'</small></div>'+
@@ -12151,7 +12282,7 @@ function renderHome(){
      is still the fallback if that pool ever runs thin, and the Newest / Most
      voted chips are untouched. */
   if(focus.length<12){
-    var base=FILMS.filter(function(f){return !f.noart&&f.type!=='tv'&&homeOurs(f)&&focus.indexOf(f.id)<0;});
+    var base=FILMS.filter(function(f){return !f.noart&&f.type!=='tv'&&homeAuto(f)&&focus.indexOf(f.id)<0;});
     var cur=base.filter(isCurrentPick).map(function(f){return f.id;});
     focus=focus.concat(cur);
     if(focus.length<12) focus=focus.concat(base.map(function(f){return f.id;}));
@@ -12193,36 +12324,36 @@ function renderHome(){
     '<span class="tv-item"><span class="tv-lab">Table</span>'+auraRing(93,'certified',54,true)+'</span>';
     animateAura(byId('teachVerdict')); }
   // "New on the stove": sample 8 from the 16 most recent so it stays genuinely new but rotates.
-  var stove=seededShuffle(FILMS.filter(function(f){return !f.noart && homeOurs(f);}).slice()
+  var stove=seededShuffle(FILMS.filter(function(f){return !f.noart && homeAuto(f);}).slice()
     .sort(function(a,b){return b.year-a.year;}).slice(0,16).map(function(f){return f.id;})).slice(0,8);
   byId('stoveRail').innerHTML=stove.map(cardHTML).join('');
   // Black TV shelf (order-less → rotate the selection)
-  var tv=seededShuffle(FILMS.filter(function(f){return f.type==='tv' && homeOurs(f);}).map(function(f){return f.id;})).slice(0,8);
+  var tv=seededShuffle(FILMS.filter(function(f){return f.type==='tv' && homeAuto(f);}).map(function(f){return f.id;})).slice(0,8);
   byId('tvSection').style.display = tv.length?'':'none';
   byId('tvRail').innerHTML=tv.map(cardHTML).join('');
   // Free on Tubi shelf (order-less → rotate the selection)
-  var tub=seededShuffle(FILMS.filter(function(f){return !f.noart && homeOurs(f) && f.where.indexOf('Tubi')>=0;}).map(function(f){return f.id;})).slice(0,18);
+  var tub=seededShuffle(FILMS.filter(function(f){return !f.noart && homeAuto(f) && f.where.indexOf('Tubi')>=0;}).map(function(f){return f.id;})).slice(0,18);
   byId('tubiSection').style.display = tub.length?'':'none';
   byId('tubiRail').innerHTML=tub.map(cardHTML).join('');
   // Stand-up shelf: tagged specials, newest first
-  var su=FILMS.filter(function(f){return f.tags && f.tags.indexOf('Stand-Up')>=0 && homeOurs(f);})
+  var su=FILMS.filter(function(f){return f.tags && f.tags.indexOf('Stand-Up')>=0 && homeAuto(f);})
     .sort(function(a,b){return b.year-a.year;}).slice(0,12).map(function(f){return f.id;});
   if(byId('standupSection')) byId('standupSection').style.display = su.length?'':'none';
   if(byId('standupRail')) byId('standupRail').innerHTML=su.map(cardHTML).join('');
   // Documentaries / Short films / Sports shelves (rotate the selection)
   (function(){
-    var docs=seededShuffle(FILMS.filter(function(f){return !f.noart && homeOurs(f) && isDoc(f) && !isShort(f);}).map(function(f){return f.id;})).slice(0,18);
+    var docs=seededShuffle(FILMS.filter(function(f){return !f.noart && homeAuto(f) && isDoc(f) && !isShort(f);}).map(function(f){return f.id;})).slice(0,18);
     if(byId('docSection')) byId('docSection').style.display = docs.length?'':'none';
     if(byId('docRail')) byId('docRail').innerHTML=docs.map(cardHTML).join('');
-    var shorts=seededShuffle(FILMS.filter(function(f){return !f.noart && homeOurs(f) && isShort(f);}).map(function(f){return f.id;})).slice(0,18);
+    var shorts=seededShuffle(FILMS.filter(function(f){return !f.noart && homeAuto(f) && isShort(f);}).map(function(f){return f.id;})).slice(0,18);
     if(byId('shortSection')) byId('shortSection').style.display = shorts.length?'':'none';
     if(byId('shortRail')) byId('shortRail').innerHTML=shorts.map(cardHTML).join('');
-    var sports=seededShuffle(FILMS.filter(function(f){return !f.noart && homeOurs(f) && isSport(f);}).map(function(f){return f.id;})).slice(0,18);
+    var sports=seededShuffle(FILMS.filter(function(f){return !f.noart && homeAuto(f) && isSport(f);}).map(function(f){return f.id;})).slice(0,18);
     if(byId('sportSection')) byId('sportSection').style.display = sports.length?'':'none';
     if(byId('sportRail')) byId('sportRail').innerHTML=sports.map(cardHTML).join('');
   })();
   // Grandma's Recipes — the respected canon (curated), shown if in the catalog
-  var classic=FILMS.filter(function(f){return f.type!=='tv' && !f.noart && homeOurs(f) && isClassic(f);});
+  var classic=FILMS.filter(function(f){return f.type!=='tv' && !f.noart && homeAuto(f) && isClassic(f);});
   classic.sort(function(a,b){var ia=WS_CLASSICS.indexOf(a.title.toLowerCase()),ib=WS_CLASSICS.indexOf(b.title.toLowerCase());ia=ia<0?999:ia;ib=ib<0?999:ib;return ia-ib || b.year-a.year;});
   classic=classic.slice(0,24).map(function(f){return f.id;});
   byId('classicSection').style.display = classic.length?'':'none';
@@ -13096,28 +13227,31 @@ function kbCardHTML(row){
    Notes use the dates checked Nov 16 to 18 2026; swap titles as they age out. */
 var P10_SLOTS=['p10s-a','p10s-b'];
 var PERFECT_TEN=[
-  {id:'a-proud-family-wizmas-2026',               note:'Disney+ · Now streaming'},
-  {id:'the-gospel-of-christmas-2026',             note:'Netflix · Now streaming'},
+  {id:'give-me-some-sugah-2026',                  note:'Netflix · Now streaming'},
+  {id:'collect-and-praise-2026',                  note:'Netflix · Now streaming'},
   {id:'church-wives-2026',                        note:'BET · New series'},
   {id:'the-greatest-2026',                        note:'Prime Video · New series'},
   {id:'reasonable-doubt',                         note:'Hulu · Season 4'},
   {id:'the-fall-and-rise-of-reggie-dinkins',      note:'NBC · Season 2'},
   {id:'14th-2026',                                note:'Netflix · Now streaming'},
   {id:'pvalley',                                  note:'Starz · Final season'},
-  {id:'the-secret-lives-of-baba-segis-wives-2026',note:'US theaters · Dec 11'},
+  {id:'the-secret-lives-of-baba-segis-wives-2026',note:'In US theaters'},
   {id:'frisco-king',                              note:'Paramount+ · New series'}
 ];
 var _p10Tally={};
 function p10Mine(){ try{ return JSON.parse(localStorage.getItem('ws_p10s')||'[]')||[]; }catch(e){ return []; } }
 function p10Save(a){ try{ localStorage.setItem('ws_p10s',JSON.stringify(a)); }catch(e){} }
+/* Titles get swapped out of the ten. A pick on a retired title stops counting
+   and gives its slot back, so nobody is stuck at "two picks maximum". */
+function p10Listed(id){ return PERFECT_TEN.some(function(o){ return o.id===id; }); }
 function p10Counts(){
   var out={}, tot=0;
-  for(var d in _p10Tally){ var picks=_p10Tally[d]; for(var p in picks){ out[p]=(out[p]||0)+picks[p]; tot+=picks[p]; } }
+  for(var d in _p10Tally){ var picks=_p10Tally[d]; for(var p in picks){ if(!p10Listed(p)) continue; out[p]=(out[p]||0)+picks[p]; tot+=picks[p]; } }
   return {byFilm:out,total:tot};
 }
 function paintPerfectTen(){
   var el=byId('perfectTen'); if(!el)return;
-  var mine=p10Mine(), c=p10Counts();
+  var mine=p10Mine().filter(p10Listed), c=p10Counts();
   var rows=PERFECT_TEN.map(function(o){
     var f=find(o.id); if(!f) return '';
     var n=c.byFilm[o.id]||0, pct=c.total?Math.round(n*100/c.total):0;
@@ -13138,7 +13272,7 @@ function paintPerfectTen(){
     '<div class="p10-head">'+
       '<span class="p10-ey">The Season’s Ten</span>'+
       '<h2 class="p10-h">What are you <em>watching first</em>?</h2>'+
-      '<p class="p10-lede">Ten Black films and shows that are out now or landing before Christmas. Pick the two you’re starting with.</p>'+
+      '<p class="p10-lede">Ten Black films and shows that are out now. Pick the two you’re starting with.</p>'+
       '<p class="p10-status">'+(mine.length?(mine.length+' of 2 picked'+(mine.length===2?' — tap one to swap':'')):'Two picks maximum')+
         (c.total?' · '+c.total+' pick'+(c.total===1?'':'s')+' cast':'')+'</p>'+
       '<button class="p10-share" onclick="openPerfectTenShare()">'+(mine.length?'Share your two ↗':'Share the poll ↗')+'</button>'+
@@ -13161,9 +13295,10 @@ function p10Pick(id){
     });
     return;
   }
-  if(mine.length>=2){ toast('Two picks maximum — tap one to swap it out.'); return; }
-  var slotIdx=mine.length, slotId=P10_SLOTS[slotIdx];
-  mine.push(id); p10Save(mine); sfx('for'); track('seasons_ten',{pick:id,slot:slotId}); paintPerfectTen();
+  var old=-1; mine.forEach(function(x,n){ if(old<0&&!p10Listed(x)) old=n; });
+  if(old<0&&mine.length>=2){ toast('Two picks maximum — tap one to swap it out.'); return; }
+  var slotIdx=old>=0?old:mine.length, slotId=P10_SLOTS[slotIdx];
+  mine[slotIdx]=id; p10Save(mine); sfx('for'); track('seasons_ten',{pick:id,slot:slotId}); paintPerfectTen();
   if(!sbConfigured())return;
   ensureIdentityThen(function(){
     fetch(SUPABASE_URL+'/rest/v1/debate_votes?on_conflict=debate_id,user_id',{
