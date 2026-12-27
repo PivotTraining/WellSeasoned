@@ -5471,3 +5471,6 @@ Theme it out for movies on hope, promise, new year, inspiration."
   898713): `scope:'ours'`, `k`/`t` null, votes 0, poster pinned, backdrop baked,
   Netflix only (JustWatch US). Runtime 1h 46m per Wikipedia, JustWatch and
   Common Sense (TMDB says 108 min). Sits second in the Promise group.
+  `WS_SPICE` is `[1,1,1,'PG-13']`: the MPAA reasons name language with racial
+  slurs, some violence and sexual material, and `[0,0,0]` would print "fine for
+  the kids" on the page.
