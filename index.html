@@ -14503,7 +14503,8 @@ function renderKids(){
   var all=FILMS.filter(function(f){ return !f.noart && scopeMatch(f) && isKidFriendly(f); });
   var types=[['✨ Everything','all'],['🎬 Movies','movie'],['📺 Series','tv']];
   var list=all.filter(function(f){ return KIDS_TYPE==='all' || f.type===KIDS_TYPE; })
-    .sort(function(a,b){ return b.year-a.year || a.title.localeCompare(b.title); });
+    /* newest first; out of season the Christmas ones sit at the end */
+    .sort(function(a,b){ return (homeAuto(b)-homeAuto(a)) || b.year-a.year || a.title.localeCompare(b.title); });
   var feat=kidsFeatured(all);
   hydrateKidsCertsOnce(all);
   var shelfName=(KIDS_TYPE==='tv')?'Family series':(KIDS_TYPE==='movie')?'Family movies':'The whole family shelf';
