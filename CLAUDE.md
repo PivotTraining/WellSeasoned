@@ -5467,3 +5467,7 @@ Theme it out for movies on hope, promise, new year, inspiration."
 - Season's Ten: two Christmas titles swapped out; `p10Listed()` drops tallies
   for retired titles and frees their slot.
 - `where` corrected on six featured titles against JustWatch US.
+- **Rustin** added on the owner's "Live, with Rustin" (`rustin-2023`, TMDB
+  898713): `scope:'ours'`, `k`/`t` null, votes 0, poster pinned, backdrop baked,
+  Netflix only (JustWatch US). Runtime 1h 46m per Wikipedia, JustWatch and
+  Common Sense (TMDB says 108 min). Sits second in the Promise group.
