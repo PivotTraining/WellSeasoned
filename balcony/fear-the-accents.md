@@ -41,4 +41,4 @@ So I'm holding off on the accents for now. A trailer only runs a couple of minut
 
 I don't need to wait on the casting, because we already know who got the parts. You can think Mbedu is a wonderful actor and still think a girl from Lagos should've had a real shot at Zélie, and I think both. If you go opening weekend, come back and vote on it here. And if you grew up hearing Yoruba at home, I'd like to know what you thought of the way they talk.
 
-*Image: Thuso Mbedu as Zélie in Children of Blood and Bone. Official still, copyright Paramount Pictures, via TMDB.*
+*Image: Amandla Stenberg as Amari, Regina King as Queen Nehanda and Chiwetel Ejiofor as King Saran in Children of Blood and Bone. Official still, copyright Paramount Pictures, via TMDB.*
