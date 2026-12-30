@@ -1529,7 +1529,9 @@
   .lead-arw.prev{left:14px}
   .lead-arw.next{right:14px}
   .lead-segs{position:absolute;left:18px;right:18px;bottom:16px;z-index:3}
-  @media(max-width:760px){ .lead-arw{display:none} .lead-segs{left:14px;right:14px;bottom:10px} }
+  @media(max-width:760px){ .lead-arw{display:none} .lead-segs{left:14px;right:14px;bottom:10px}
+    /* Stacked on phones: the track grows to its tallest slide, so no picture is cut off at the top. */
+    .lead-track{display:grid} .lead-slide{position:relative;inset:auto;grid-area:1/1;min-width:0} .lead-media{flex:1 0 220px} .lead-copy{flex:none} }
   @media(max-width:900px){ .art-films{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media(max-width:560px){ .art-films{grid-template-columns:repeat(3,minmax(0,1fr))} .artist-photo{width:104px;height:104px} .artist-hero{gap:16px} }
   @media(max-width:640px){ .room-hero{flex-direction:column;align-items:flex-start;gap:16px;padding:18px} .room-backdrop{min-height:300px} .room-poster{width:118px} .cast-card{width:84px} .cast-av{width:68px;height:68px} }
@@ -11571,7 +11573,7 @@ var LEAD_STORY={
 function refreshLeadStory(){
   repoArticles(function(l){
     var a=l[0]; if(!a||a.slug===LEAD_STORY.slug) return;
-    LEAD_STORY={slug:a.slug,eyebrow:a.eyebrow||'The Balcony',title:a.title,dek:a.dek,image:a.hero_image};
+    LEAD_STORY={slug:a.slug,eyebrow:a.eyebrow||'The Balcony',title:a.title,dek:a.dek,image:a.hero_image,pos:a.hero_pos};
     paintLeadStory();
   });
 }
@@ -11606,7 +11608,7 @@ function leadSlideHTML(s,active){
       '<h2 class="lead-h">'+esc(a.title)+'</h2>'+
       '<p class="lead-dek">'+esc(a.dek)+'</p>'+
       '<span class="btn btn-gold lead-cta">Read the story →</span></div>'+
-      '<div class="lead-media" style="background-image:url(\''+esc(a.image)+'\')"></div>'+
+      '<div class="lead-media" style="background-image:url(\''+esc(a.image)+'\')'+(/^(top|bottom)$/.test(a.pos||'')?';background-position:center '+a.pos:'')+'"></div>'+
     '</div>';
   }
   var f=s.data.f, ey=s.data.ey;
