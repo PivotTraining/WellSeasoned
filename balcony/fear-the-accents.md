@@ -9,7 +9,7 @@ subject: Gina Prince-Bythewood, Thuso Mbedu, Amandla Stenberg, Idris Elba
 hero_image: /word/fear-the-accents.jpg
 hero_pos: top
 eyebrow: The Balcony · Opens January 15
-created_at: 2027-01-04T14:00:00Z
+created_at: 2026-12-29T14:00:00Z
 ---
 In November 2024, Gina Prince-Bythewood put out a casting call for Children of Blood and Bone. She was looking for actors living in Nigeria, from age 10 to their mid-20s, and they needed a headshot and a 60-second monologue. The movie comes from Tomi Adeyemi's 2018 novel, which builds its fantasy kingdom, Orïsha, out of Yoruba culture, so going to Nigeria to find people made good sense. If you were a teenager in Lagos who wanted to act, this was a movie you had a reason to send a tape to.
 
