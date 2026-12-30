@@ -135,7 +135,7 @@ export default async function handler(req, res) {
     { name: a.title, self: pageUrl },
   ];
   const body = crumbs(path) +
-    (a.hero_image ? '<img class="hero" src="' + esc(a.hero_image) + '" alt="' + esc(a.title) + '">' : '') +
+    (a.hero_image ? '<img class="hero" src="' + esc(a.hero_image) + '" alt="' + esc(a.title) + '"' + (/^(top|bottom)$/.test(a.hero_pos || '') ? ' style="object-position:center ' + a.hero_pos + '"' : '') + '>' : '') +
     '<div class="kind">' + esc(kindLabel) + (a.subject ? ' · ' + esc(a.subject) : '') + '</div>' +
     '<h1>' + esc(a.title) + '</h1>' +
     (a.dek ? '<p class="dek">' + esc(a.dek) + '</p>' : '') +
